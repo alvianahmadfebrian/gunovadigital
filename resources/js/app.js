@@ -1,4 +1,4 @@
-import { initHeroFluidBackground } from './hero-fluid-background.js';
+import { initGunovaSplashScreen } from './splash-screen.js';
 
 function formatRupiah(amount) {
     return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
@@ -253,17 +253,14 @@ function initDemoInventoryApp() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    const heroFluid = initHeroFluidBackground();
-    if (heroFluid) {
-        window.addEventListener('pagehide', () => heroFluid.destroy(), { once: true });
-    }
+    initGunovaSplashScreen();
     initMobileMenu();
     initTabGroup(
         '.hero-preview-tab',
         'data-hero-tab',
         'data-hero-panel',
-        ['bg-navy', 'text-white', 'border-navy', 'shadow-[0_2px_8px_rgba(6,17,45,0.18)]'],
-        ['bg-white/90', 'text-slate-dark', 'border-navy/12']
+        ['bg-navy', 'text-white', 'border-navy'],
+        ['bg-white', 'text-slate-dark', 'border-border-hairline']
     );
     initTabGroup(
         '.gallery-thumb-btn',

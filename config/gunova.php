@@ -65,4 +65,10 @@ return [
     ],
 
     'simulation_notice' => 'Platform ini menampilkan alur pemesanan dan demo interaktif dalam mode simulasi. Integrasi payment gateway otomatis dan portal unduhan pelanggan dapat disambungkan pada tahap produksi.',
+
+    'splash' => [
+        'enabled' => true,
+        'once_per_session' => true,
+        'session_key' => 'gunova_splash_seen',
+    ],
 ];

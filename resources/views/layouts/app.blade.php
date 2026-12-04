@@ -10,11 +10,50 @@
 
     <link rel="icon" type="image/png" href="{{ asset($brand['brand']['mark']) }}">
     <link rel="apple-touch-icon" href="{{ asset($brand['brand']['mark']) }}">
+    @if ($brand['splash']['enabled'] ?? true)
+        <link rel="preload" as="image" href="{{ asset($brand['brand']['logo']) }}">
+    @endif
+
+    <script>
+        (function () {
+            var splashCfg = @json($brand['splash'] ?? ['enabled' => true, 'once_per_session' => true, 'session_key' => 'gunova_splash_seen']);
+            window.__gunovaSplashConfig = {
+                enabled: Boolean(splashCfg.enabled),
+                oncePerSession: Boolean(splashCfg.once_per_session),
+                sessionKey: splashCfg.session_key || 'gunova_splash_seen'
+            };
+
+            if (!window.__gunovaSplashConfig.enabled) {
+                return;
+            }
+
+            try {
+                var params = new URLSearchParams(window.location.search);
+                if (params.get('replay_splash') === '1') {
+                    window.sessionStorage.removeItem(window.__gunovaSplashConfig.sessionKey);
+                }
+
+                var alreadySeen = window.__gunovaSplashConfig.oncePerSession &&
+                    window.sessionStorage.getItem(window.__gunovaSplashConfig.sessionKey) === '1';
+
+                if (!alreadySeen) {
+                    document.documentElement.classList.add('gunova-splash-active');
+                    window.setTimeout(function () {
+                        document.documentElement.classList.remove('gunova-splash-active');
+                    }, 5500);
+                }
+            } catch (e) {
+                document.documentElement.classList.remove('gunova-splash-active');
+            }
+        })();
+    </script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
 <body class="min-h-screen flex flex-col bg-surface text-navy antialiased selection:bg-blue-electric/15 selection:text-navy">
+    <x-splash-screen />
+
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-navy focus:text-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium">
         Langsung ke konten utama
     </a>

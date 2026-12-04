@@ -8,38 +8,36 @@
         use App\Services\ProductCatalog;
     @endphp
 
-    {{-- 1. HERO SECTION (Asymmetric 5/7 Split with Interactive Fluid Gradient Background) --}}
-    <section id="hero-section" class="relative bg-[#F8FAFF] border-b border-border-hairline overflow-hidden">
-        <x-hero-fluid-background />
-
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 lg:py-22">
+    {{-- 1. HERO SECTION (Asymmetric 5/7 Split) --}}
+    <section class="relative bg-white border-b border-border-hairline overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 lg:py-22">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 {{-- Left Column: Primary Copy & Actions --}}
                 <div class="lg:col-span-5 space-y-6">
-                    <div class="inline-flex items-center gap-2.5 px-3 py-1 bg-white/90 border border-navy/12 text-xs font-semibold uppercase tracking-wider text-navy rounded-xs shadow-[0_2px_10px_rgba(6,17,45,0.04)]">
+                    <div data-splash-reveal class="inline-flex items-center gap-2.5 px-3 py-1 bg-surface-soft border border-border-hairline text-xs font-semibold uppercase tracking-wider text-navy rounded-xs">
                         <span class="w-2 h-2 bg-blue-electric" aria-hidden="true"></span>
                         <span>Studio Produk &amp; Solusi Digital</span>
                     </div>
 
-                    <h1 class="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-navy leading-[1.14]">
+                    <h1 data-splash-reveal class="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-navy leading-[1.14]">
                         Produk Digital untuk Kebutuhan Bisnis Anda.
                     </h1>
 
-                    <p class="text-base text-slate-dark leading-relaxed">
+                    <p data-splash-reveal class="text-base text-slate-dark leading-relaxed">
                         GUNOVA DIGITAL mengembangkan aplikasi berbasis web, sistem informasi, dashboard administrasi, dan berbagai solusi perangkat lunak yang membantu operasional bisnis berjalan lebih praktis, efisien, dan terorganisir.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <div data-splash-reveal class="flex flex-wrap items-center gap-3 pt-1">
                         <a
                             href="{{ route('products.index') }}"
-                            class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-blue-electric hover:bg-blue-electric-hover rounded-xs shadow-[0_8px_20px_-6px_rgba(0,123,255,0.45)]"
+                            class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-blue-electric hover:bg-blue-electric-hover rounded-xs"
                         >
                             Jelajahi Produk
                         </a>
                         @if ($spotlightProduct)
                             <a
                                 href="{{ route('products.demo', $spotlightProduct['slug']) }}"
-                                class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-navy bg-white/92 border border-navy/15 hover:border-navy hover:bg-white rounded-xs shadow-[0_4px_14px_rgba(6,17,45,0.05)]"
+                                class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-navy bg-white border border-border-strong hover:border-navy rounded-xs"
                             >
                                 Lihat Demo
                             </a>
@@ -47,28 +45,25 @@
                     </div>
 
                     {{-- Factual Studio Scope Strip --}}
-                    <div class="pt-5 border-t border-navy/10 grid grid-cols-3 gap-4 text-xs">
+                    <div class="pt-5 border-t border-border-hairline grid grid-cols-3 gap-4 text-xs">
                         <div>
                             <span class="block font-display font-bold text-navy text-sm">Siap Pakai</span>
-                            <span class="text-slate-dark">Aplikasi &amp; sistem web</span>
+                            <span class="text-slate">Aplikasi &amp; sistem web</span>
                         </div>
                         <div>
                             <span class="block font-display font-bold text-navy text-sm">Source Code</span>
-                            <span class="text-slate-dark">Terstruktur &amp; modular</span>
+                            <span class="text-slate">Terstruktur &amp; modular</span>
                         </div>
                         <div>
                             <span class="block font-display font-bold text-navy text-sm">Dokumentasi</span>
-                            <span class="text-slate-dark">Panduan Bahasa Indonesia</span>
+                            <span class="text-slate">Panduan Bahasa Indonesia</span>
                         </div>
                     </div>
                 </div>
 
-                {{-- Right Column: Refined Layered Product Preview Frame --}}
-                <div class="lg:col-span-7">
-                    <div class="relative p-3 sm:p-4 bg-white/82 backdrop-blur-md border border-navy/12 ring-1 ring-inset ring-white/90 gunova-chamfer-tr rounded-xs shadow-[0_24px_60px_-15px_rgba(6,17,45,0.14),0_8px_24px_-8px_rgba(0,123,255,0.14)]">
-                        {{-- Subtle Top Specular Accent Line --}}
-                        <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-electric/45 to-transparent" aria-hidden="true"></div>
-
+                {{-- Right Column: Interactive Product Preview Frame --}}
+                <div data-splash-reveal class="lg:col-span-7">
+                    <div class="p-3 sm:p-4 bg-surface-soft border border-border-hairline gunova-grid-bg gunova-chamfer-tr rounded-xs">
                         {{-- Product Switcher Header --}}
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                             <div class="flex items-center gap-1.5" role="tablist" aria-label="Pratinjau produk unggulan">
@@ -78,15 +73,14 @@
                                         role="tab"
                                         aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
                                         data-hero-tab="{{ $heroProduct['slug'] }}"
-                                        class="hero-preview-tab px-3 py-1.5 text-xs font-semibold border rounded-xs cursor-pointer {{ $index === 0 ? 'bg-navy text-white border-navy shadow-[0_2px_8px_rgba(6,17,45,0.18)]' : 'bg-white/90 text-slate-dark border-navy/12 hover:border-navy/35 hover:bg-white' }}"
+                                        class="hero-preview-tab px-3 py-1.5 text-xs font-semibold border rounded-xs cursor-pointer {{ $index === 0 ? 'bg-navy text-white border-navy' : 'bg-white text-slate-dark border-border-hairline hover:border-navy/40' }}"
                                     >
                                         {{ $heroProduct['name'] }}
                                     </button>
                                 @endforeach
                             </div>
 
-                            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-dark">
-                                <span class="w-1.5 h-1.5 bg-blue-electric" aria-hidden="true"></span>
+                            <span class="text-[11px] font-medium text-slate">
                                 Pratinjau Antarmuka Produk
                             </span>
                         </div>

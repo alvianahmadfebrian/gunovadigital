@@ -1,4 +1,4 @@
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-border-hairline">
+<header data-splash-reveal class="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-border-hairline">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="h-18 flex items-center justify-between gap-6">
             {{-- Official GUNOVA DIGITAL Logo (Original proportions & colors preserved) --}}

@@ -18,8 +18,8 @@ class GunovaStorefrontTest extends TestCase
         $response->assertOk();
         $response->assertSee('Produk Digital untuk Kebutuhan Bisnis Anda.');
         $response->assertSee('/images/gunova-logo.png', false);
-        $response->assertSee('id="hero-section"', false);
-        $response->assertSee('id="hero-fluid-canvas"', false);
+        $response->assertSee('id="gunova-splash-screen"', false);
+        $response->assertSee('gunova_splash_seen', false);
         $response->assertSee('Kategori Produk Digital');
         $response->assertSee('Produk Unggulan GUNOVA DIGITAL');
         $response->assertSee('KasirFlow POS');

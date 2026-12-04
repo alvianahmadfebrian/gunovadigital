@@ -18,17 +18,11 @@
         'gallery' => 'aspect-[16/10]',
         default => 'aspect-[16/10]',
     };
-    $isHero = $variant === 'hero';
-    $frameClass = match (true) {
-        $dark => 'border-white/15 bg-navy-deep',
-        $isHero => 'border-navy/12 bg-white shadow-[0_12px_32px_-12px_rgba(6,17,45,0.12),0_2px_8px_rgba(0,123,255,0.06)] ring-1 ring-inset ring-white',
-        default => 'border-border-hairline bg-surface-soft',
-    };
 @endphp
 
-<div {{ $attributes->merge(['class' => 'overflow-hidden border '.$frameClass.' rounded-xs']) }}>
+<div {{ $attributes->merge(['class' => 'overflow-hidden border '.($dark ? 'border-white/15 bg-navy-deep' : 'border-border-hairline bg-surface-soft').' rounded-xs']) }}>
     {{-- Minimal Browser Top Bar --}}
-    <div class="px-3.5 py-2 border-b {{ $dark ? 'border-white/10 bg-[#0A183D]' : ($isHero ? 'border-navy/10 bg-gradient-to-b from-white to-[#F8FAFF]' : 'border-border-hairline bg-white') }} flex items-center justify-between gap-3">
+    <div class="px-3.5 py-2 border-b {{ $dark ? 'border-white/10 bg-[#0A183D]' : 'border-border-hairline bg-white' }} flex items-center justify-between gap-3">
         <div class="flex items-center gap-1.5" aria-hidden="true">
             <span class="w-2 h-2 {{ $dark ? 'bg-white/25' : 'bg-navy/20' }}"></span>
             <span class="w-2 h-2 {{ $dark ? 'bg-white/25' : 'bg-navy/20' }}"></span>
