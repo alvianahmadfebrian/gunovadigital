@@ -25,7 +25,7 @@
                     alt="GUNOVA DIGITAL"
                     width="950"
                     height="184"
-                    class="h-6 w-auto select-none object-contain sm:h-7"
+                    class="h-7 w-auto select-none object-contain sm:h-8"
                 >
             </a>
 

@@ -92,7 +92,7 @@ export const Navbar = ({
                                 alt={brandName}
                                 width={950}
                                 height={184}
-                                className="h-6 w-auto select-none object-contain sm:h-7"
+                                className="h-7 w-auto select-none object-contain sm:h-8"
                             />
                         </a>
 
