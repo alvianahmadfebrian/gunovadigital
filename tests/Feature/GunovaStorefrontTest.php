@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\ContactInquiry;
 use App\Models\OrderRequest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class GunovaStorefrontTest extends TestCase
@@ -16,14 +17,20 @@ class GunovaStorefrontTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk();
-        $response->assertSee('Produk Digital untuk Kebutuhan Bisnis Anda.');
-        $response->assertSee('/images/gunova-logo.png', false);
         $response->assertSee('id="gunova-splash-screen"', false);
         $response->assertSee('gunova_splash_seen', false);
-        $response->assertSee('Kategori Produk Digital');
-        $response->assertSee('Produk Unggulan GUNOVA DIGITAL');
-        $response->assertSee('KasirFlow POS');
-        $response->assertSee('StokLogix Inventory');
+        $response->assertSee('/images/gunova-logo.png', false);
+
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('home', false)
+            ->where('brandName', 'GUNOVA DIGITAL')
+            ->where('cartCount', 0)
+            ->has('categories', 5)
+            ->has('featuredProducts', 4)
+            ->where('spotlightProduct.slug', 'kasirflow-pos')
+            ->where('spotlightProduct.demo_url', route('products.demo', 'kasirflow-pos'))
+            ->where('routes.productsIndex', route('products.index'))
+        );
     }
 
     public function test_catalog_supports_search_category_price_and_empty_state(): void
@@ -144,5 +151,26 @@ class GunovaStorefrontTest extends TestCase
             ->assertRedirect(route('cart.index'));
 
         $this->get(route('cart.index'))->assertSee('Keranjang Pemesanan Kosong');
+    }
+
+    public function test_floating_navbar_tracks_active_route_and_cart_badge(): void
+    {
+        $catalog = $this->get(route('products.index'));
+        $catalog->assertOk();
+        $catalog->assertSee('id="gunova-navbar"', false);
+        $catalog->assertSee('id="gunova-navbar-bar"', false);
+        $catalog->assertSee('Keranjang pemesanan (0 item)', false);
+        $catalog->assertSee('href="'.route('products.index').'"', false);
+        $catalog->assertSee('data-nav-active="true"', false);
+
+        $this->post(route('cart.add'), [
+            'slug' => 'kasirflow-pos',
+            'license' => 'standard',
+            'redirect_to' => 'back',
+        ]);
+
+        $about = $this->get(route('about'));
+        $about->assertOk();
+        $about->assertSee('Keranjang pemesanan (1 item)', false);
     }
 }

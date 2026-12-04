@@ -1,121 +1,140 @@
-<header data-splash-reveal class="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-border-hairline">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="h-18 flex items-center justify-between gap-6">
-            {{-- Official GUNOVA DIGITAL Logo (Original proportions & colors preserved) --}}
-            <a href="{{ route('home') }}" class="inline-flex items-center shrink-0 py-1" aria-label="Beranda GUNOVA DIGITAL">
+@php
+    $navItems = [
+        ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
+        ['label' => 'Produk', 'href' => route('products.index'), 'active' => request()->routeIs('products.*')],
+        ['label' => 'Tentang Kami', 'href' => route('about'), 'active' => request()->routeIs('about')],
+        ['label' => 'Kontak', 'href' => route('contact.index'), 'active' => request()->routeIs('contact.*')],
+    ];
+    $consultationHref = route('contact.index', ['topik' => 'konsultasi-bisnis']);
+@endphp
+
+<header id="gunova-navbar" data-splash-reveal class="sticky top-0 z-40">
+    <div id="gunova-navbar-bar" class="gunova-nav-bar">
+        <nav
+            aria-label="Navigasi utama"
+            class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-22 lg:px-8"
+        >
+            {{-- Left: Official GUNOVA DIGITAL Logo --}}
+            <a
+                href="{{ route('home') }}"
+                aria-label="Beranda GUNOVA DIGITAL"
+                class="inline-flex shrink-0 items-center py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-electric"
+            >
                 <img
                     src="{{ asset($brand['brand']['logo']) }}"
                     alt="GUNOVA DIGITAL"
                     width="950"
                     height="184"
-                    class="h-7 sm:h-8 w-auto object-contain select-none"
+                    class="h-6 w-auto select-none object-contain sm:h-7"
                 >
             </a>
 
-            {{-- Primary Desktop Navigation --}}
-            <nav class="hidden md:flex items-center gap-7" aria-label="Navigasi utama">
-                @php
-                    $navItems = [
-                        ['label' => 'Beranda', 'route' => 'home', 'active' => request()->routeIs('home')],
-                        ['label' => 'Produk', 'route' => 'products.index', 'active' => request()->routeIs('products.*')],
-                        ['label' => 'Tentang Kami', 'route' => 'about', 'active' => request()->routeIs('about')],
-                        ['label' => 'Kontak', 'route' => 'contact.index', 'active' => request()->routeIs('contact.*')],
-                    ];
-                @endphp
-
+            {{-- Center: Navigation Links --}}
+            <ul class="hidden items-center gap-9 lg:flex">
                 @foreach ($navItems as $item)
-                    <a
-                        href="{{ route($item['route']) }}"
-                        class="relative py-2 text-sm font-medium tracking-tight {{ $item['active'] ? 'text-navy font-semibold' : 'text-slate-dark hover:text-navy' }}"
-                    >
-                        {{ $item['label'] }}
-                        @if ($item['active'])
-                            <span class="absolute left-0 right-0 -bottom-[1.125rem] h-0.5 bg-blue-electric" aria-hidden="true"></span>
-                        @endif
-                    </a>
+                    <li>
+                        <a
+                            href="{{ $item['href'] }}"
+                            data-nav-active="{{ $item['active'] ? 'true' : 'false' }}"
+                            class="inline-flex items-center py-2 text-[15.5px] transition-colors duration-200 focus-visible:text-blue-electric focus-visible:outline-none {{ $item['active'] ? 'font-semibold text-blue-electric' : 'font-medium text-navy hover:text-blue-electric' }}"
+                        >
+                            {{ $item['label'] }}
+                        </a>
+                    </li>
                 @endforeach
-            </nav>
+            </ul>
 
-            {{-- Desktop Actions --}}
-            <div class="hidden md:flex items-center gap-3 shrink-0">
+            {{-- Right: Cart icon + Konsultasi CTA (Syntra pill button) --}}
+            <div class="flex items-center gap-2 sm:gap-3">
                 <a
                     href="{{ route('cart.index') }}"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-navy border border-border-hairline hover:border-navy/40 bg-surface-soft/60 hover:bg-surface-soft rounded-xs"
+                    title="Keranjang Pemesanan"
                     aria-label="Keranjang pemesanan ({{ $cartCount }} item)"
+                    class="relative inline-flex size-10 items-center justify-center rounded-full text-navy transition-colors duration-200 hover:bg-navy/[0.05] hover:text-blue-electric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-electric sm:size-11"
                 >
-                    <svg class="w-4 h-4 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path stroke-linecap="square" stroke-linejoin="miter" d="M6 6h15l-1.5 9h-12L5 3H2" />
-                        <circle cx="9" cy="20" r="1.5" />
-                        <circle cx="18" cy="20" r="1.5" />
+                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="8" cy="21" r="1" />
+                        <circle cx="19" cy="21" r="1" />
+                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                     </svg>
-                    <span>Keranjang</span>
-                    <span class="inline-flex items-center justify-center min-w-5 h-5 px-1 text-xs font-semibold {{ $cartCount > 0 ? 'bg-blue-electric text-white' : 'bg-border-hairline text-slate-dark' }} rounded-xs">
-                        {{ $cartCount }}
+                    @if ($cartCount > 0)
+                        <span class="absolute -top-0.5 -right-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-blue-electric px-1 text-[10.5px] font-semibold leading-none text-white ring-2 ring-white">
+                            {{ $cartCount }}
+                        </span>
+                    @endif
+                </a>
+
+                <a
+                    href="{{ $consultationHref }}"
+                    class="gunova-flip inline-flex h-11 items-center rounded-full bg-navy px-5 text-[14.5px] font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-electric sm:h-12 sm:px-6 sm:text-[15.5px]"
+                >
+                    <span class="gunova-flip-box">
+                        <span class="gunova-flip-face gap-2">
+                            <span>Konsultasi</span>
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                            </svg>
+                        </span>
+                        <span aria-hidden="true" class="gunova-flip-face gunova-flip-back gap-2">
+                            <span>Konsultasi</span>
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                            </svg>
+                        </span>
                     </span>
-                </a>
-
-                <a
-                    href="{{ route('contact.index', ['topik' => 'konsultasi-bisnis']) }}"
-                    class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-blue-electric hover:bg-blue-electric-hover rounded-xs"
-                >
-                    Konsultasi
-                </a>
-            </div>
-
-            {{-- Mobile Controls --}}
-            <div class="flex md:hidden items-center gap-2">
-                <a
-                    href="{{ route('cart.index') }}"
-                    class="inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-navy border border-border-hairline rounded-xs"
-                    aria-label="Keranjang ({{ $cartCount }} item)"
-                >
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path stroke-linecap="square" d="M6 6h15l-1.5 9h-12L5 3H2" />
-                        <circle cx="9" cy="20" r="1.5" />
-                        <circle cx="18" cy="20" r="1.5" />
-                    </svg>
-                    <span>{{ $cartCount }}</span>
                 </a>
 
                 <button
                     type="button"
                     id="mobile-menu-toggle"
-                    aria-expanded="false"
-                    aria-controls="mobile-menu-panel"
-                    class="inline-flex items-center justify-center p-2 border border-border-hairline text-navy hover:bg-surface-soft rounded-xs cursor-pointer"
                     aria-label="Buka menu navigasi"
+                    aria-expanded="false"
+                    aria-controls="gunova-mobile-menu"
+                    class="grid size-11 cursor-pointer place-items-center rounded-full text-navy lg:hidden"
                 >
-                    <svg id="mobile-menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" />
+                    <svg id="mobile-menu-icon-open" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
-                    <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path stroke-linecap="square" d="M6 6l12 12M18 6L6 18" />
+                    <svg id="mobile-menu-icon-close" class="hidden size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <path stroke-linecap="round" d="M18 6 6 18M6 6l12 12" />
                     </svg>
                 </button>
             </div>
-        </div>
-    </div>
-
-    {{-- Mobile Menu Panel --}}
-    <div id="mobile-menu-panel" class="hidden md:hidden border-t border-border-hairline bg-white">
-        <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1" aria-label="Navigasi seluler">
-            <a href="{{ route('home') }}" class="px-3 py-2.5 text-sm font-medium rounded-xs {{ request()->routeIs('home') ? 'bg-surface-soft text-navy font-semibold border-l-2 border-blue-electric' : 'text-slate-dark hover:bg-surface-soft' }}">
-                Beranda
-            </a>
-            <a href="{{ route('products.index') }}" class="px-3 py-2.5 text-sm font-medium rounded-xs {{ request()->routeIs('products.*') ? 'bg-surface-soft text-navy font-semibold border-l-2 border-blue-electric' : 'text-slate-dark hover:bg-surface-soft' }}">
-                Produk
-            </a>
-            <a href="{{ route('about') }}" class="px-3 py-2.5 text-sm font-medium rounded-xs {{ request()->routeIs('about') ? 'bg-surface-soft text-navy font-semibold border-l-2 border-blue-electric' : 'text-slate-dark hover:bg-surface-soft' }}">
-                Tentang Kami
-            </a>
-            <a href="{{ route('contact.index') }}" class="px-3 py-2.5 text-sm font-medium rounded-xs {{ request()->routeIs('contact.*') ? 'bg-surface-soft text-navy font-semibold border-l-2 border-blue-electric' : 'text-slate-dark hover:bg-surface-soft' }}">
-                Kontak
-            </a>
-            <div class="pt-3 mt-2 border-t border-border-hairline">
-                <a href="{{ route('contact.index', ['topik' => 'konsultasi-bisnis']) }}" class="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-blue-electric hover:bg-blue-electric-hover rounded-xs">
-                    Konsultasi Kebutuhan Bisnis
-                </a>
-            </div>
         </nav>
+
+        <div
+            id="gunova-mobile-menu"
+            data-open="false"
+            aria-hidden="true"
+            class="gunova-mobile-drawer mx-auto max-w-7xl px-4 pb-5 sm:px-6 lg:hidden"
+        >
+            <ul class="flex flex-col border-t border-navy/10 pt-2">
+                @foreach ($navItems as $item)
+                    <li>
+                        <a
+                            href="{{ $item['href'] }}"
+                            data-mobile-nav-link
+                            class="flex h-12 items-center text-[16px] {{ $item['active'] ? 'font-semibold text-blue-electric' : 'text-navy hover:text-blue-electric' }}"
+                        >
+                            {{ $item['label'] }}
+                        </a>
+                    </li>
+                @endforeach
+                <li>
+                    <a
+                        href="{{ route('cart.index') }}"
+                        data-mobile-nav-link
+                        class="flex h-12 items-center justify-between text-[16px] text-navy hover:text-blue-electric"
+                    >
+                        <span>Keranjang</span>
+                        @if ($cartCount > 0)
+                            <span class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-electric px-1.5 text-[11px] font-semibold text-white">
+                                {{ $cartCount }}
+                            </span>
+                        @endif
+                    </a>
+                </li>
+            </ul>
+        </div>
     </div>
 </header>

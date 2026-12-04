@@ -5,7 +5,7 @@ import type { CSSProperties, MouseEvent, PointerEvent as ReactPointerEvent, Reac
 import { AnimatePresence, LazyMotion, animate, domAnimation, m, useInView, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionValue } from 'motion/react'
 import { ArrowRight, Cable, ChartNoAxesColumnIncreasing, FilePen, Menu, MousePointer2, Play, ShieldCheck, Star, Users, Workflow, X } from 'lucide-react'
-import { cn } from 'cn'
+import { cn } from '../../resources/js/lib/utils'
 
 // Block stylesheet (was components/motionuikit/sections/syntra/index.css). Inlined because a published component is a single file.
 const BLOCK_CSS = `

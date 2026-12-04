@@ -4,23 +4,66 @@ function formatRupiah(amount) {
     return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
 }
 
-function initMobileMenu() {
+function initFloatingNavbar() {
+    const bar = document.getElementById('gunova-navbar-bar');
     const toggleBtn = document.getElementById('mobile-menu-toggle');
-    const panel = document.getElementById('mobile-menu-panel');
+    const panel = document.getElementById('gunova-mobile-menu');
     const iconOpen = document.getElementById('mobile-menu-icon-open');
     const iconClose = document.getElementById('mobile-menu-icon-close');
 
-    if (!toggleBtn || !panel) {
+    if (!bar) {
         return;
     }
 
-    toggleBtn.addEventListener('click', () => {
-        const isHidden = panel.classList.contains('hidden');
-        panel.classList.toggle('hidden', !isHidden);
-        toggleBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-        iconOpen?.classList.toggle('hidden', isHidden);
-        iconClose?.classList.toggle('hidden', !isHidden);
-    });
+    let isMenuOpen = false;
+
+    const syncBarState = () => {
+        const scrolled = window.scrollY > 12;
+        bar.classList.toggle('gunova-nav-bar-scrolled', scrolled || isMenuOpen);
+    };
+
+    syncBarState();
+    window.addEventListener('scroll', syncBarState, { passive: true });
+
+    if (toggleBtn && panel) {
+        const mobileLinks = Array.from(panel.querySelectorAll('[data-mobile-nav-link]'));
+
+        const setMenuOpen = (open, returnFocus = false) => {
+            isMenuOpen = open;
+            panel.setAttribute('data-open', open ? 'true' : 'false');
+            panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+            toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggleBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+            iconOpen?.classList.toggle('hidden', open);
+            iconClose?.classList.toggle('hidden', !open);
+            syncBarState();
+            if (!open && returnFocus) {
+                toggleBtn.focus();
+            }
+        };
+
+        toggleBtn.addEventListener('click', () => setMenuOpen(!isMenuOpen));
+
+        mobileLinks.forEach((link) => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isMenuOpen) {
+                setMenuOpen(false, true);
+            }
+        });
+
+        document.addEventListener('pointerdown', (e) => {
+            if (!isMenuOpen) {
+                return;
+            }
+            const target = e.target;
+            if (target instanceof Node && !bar.contains(target)) {
+                setMenuOpen(false);
+            }
+        });
+    }
 }
 
 function initTabGroup(tabSelector, tabAttr, panelAttr, activeClasses, inactiveClasses) {
@@ -254,7 +297,7 @@ function initDemoInventoryApp() {
 
 document.addEventListener('DOMContentLoaded', () => {
     initGunovaSplashScreen();
-    initMobileMenu();
+    initFloatingNavbar();
     initTabGroup(
         '.hero-preview-tab',
         'data-hero-tab',
