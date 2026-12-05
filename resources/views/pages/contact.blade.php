@@ -142,7 +142,7 @@
 
                             <div>
                                 <label for="contact-product" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">
-                                    Produk Terkait
+                                    Kategori / Solusi Terkait
                                 </label>
                                 @php
                                     $currentProduct = old('product_interest', $selectedProduct);
@@ -152,10 +152,10 @@
                                     name="product_interest"
                                     class="w-full px-3.5 py-2.5 text-sm border border-border-strong focus:border-blue-electric focus:outline-none rounded-xs text-navy bg-white"
                                 >
-                                    <option value="">-- Pilih produk (opsional) --</option>
-                                    @foreach ($products as $prod)
-                                        <option value="{{ $prod['name'] }}" @selected($currentProduct === $prod['name'])>
-                                            {{ $prod['name'] }} ({{ $prod['category_name'] }})
+                                    <option value="">-- Pilih kategori / solusi (opsional) --</option>
+                                    @foreach ($categories as $cat)
+                                        <option value="{{ $cat['name'] }}" @selected($currentProduct === $cat['name'])>
+                                            {{ $cat['name'] }}
                                         </option>
                                     @endforeach
                                     <option value="Pengembangan Sistem Kustom" @selected($currentProduct === 'Pengembangan Sistem Kustom')>

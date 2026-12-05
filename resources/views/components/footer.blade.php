@@ -30,10 +30,10 @@
                 <h2 class="text-xs font-semibold uppercase tracking-wider text-white/50 mb-4">Navigasi</h2>
                 <ul class="space-y-2.5 text-sm">
                     <li><a href="{{ route('home') }}" class="text-white/80 hover:text-white">Beranda</a></li>
-                    <li><a href="{{ route('products.index') }}" class="text-white/80 hover:text-white">Katalog Produk</a></li>
-                    <li><a href="{{ route('about') }}" class="text-white/80 hover:text-white">Tentang Kami</a></li>
+                    <li><a href="{{ route('home') }}#kategori-produk" class="text-white/80 hover:text-white">Kategori Solusi</a></li>
+                    <li><a href="{{ route('home') }}#tentang-kami" class="text-white/80 hover:text-white">Tentang Kami</a></li>
                     <li><a href="{{ route('contact.index') }}" class="text-white/80 hover:text-white">Kontak & Konsultasi</a></li>
-                    <li><a href="{{ route('cart.index') }}" class="text-white/80 hover:text-white">Keranjang Pemesanan</a></li>
+                    <li><a href="{{ route('home') }}#portofolio-proyek" class="text-white/80 hover:text-white">Portofolio Proyek</a></li>
                 </ul>
             </div>
 
@@ -43,7 +43,7 @@
                 <ul class="space-y-2.5 text-sm">
                     @foreach ($categories as $category)
                         <li>
-                            <a href="{{ route('products.index', ['kategori' => $category['slug']]) }}" class="text-white/80 hover:text-white">
+                            <a href="{{ route('contact.index', ['topik' => 'konsultasi-bisnis', 'produk' => $category['name']]) }}" class="text-white/80 hover:text-white">
                                 {{ $category['name'] }}
                             </a>
                         </li>

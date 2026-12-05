@@ -264,10 +264,10 @@ const CoreVisual = ({ brandName }: { brandName: string }) => {
 export type CoreHeroProps = {
     brandName: string;
     productsUrl: string;
-    demoUrl: string;
+    portfolioUrl: string;
 };
 
-export const CoreHero = ({ brandName, productsUrl, demoUrl }: CoreHeroProps) => {
+export const CoreHero = ({ brandName, productsUrl, portfolioUrl }: CoreHeroProps) => {
     const motionVars = {
         '--core-float': MOTION.floatDistance,
         '--core-float-seconds': `${MOTION.floatSeconds}s`,
@@ -283,7 +283,7 @@ export const CoreHero = ({ brandName, productsUrl, demoUrl }: CoreHeroProps) => 
             >
                 <HeroFloor />
                 <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 pt-8 pb-14 sm:px-6 lg:min-h-[inherit] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 lg:px-8 lg:py-10 xl:gap-14">
-                    <HeroCopy productsUrl={productsUrl} demoUrl={demoUrl} />
+                    <HeroCopy productsUrl={productsUrl} portfolioUrl={portfolioUrl} />
                     <CoreVisual brandName={brandName} />
                 </div>
             </section>

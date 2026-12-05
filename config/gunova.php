@@ -43,12 +43,12 @@ return [
         'standard' => [
             'label' => 'Lisensi Bisnis Tunggal',
             'code' => 'standard',
-            'summary' => 'Untuk penggunaan pada 1 entitas bisnis atau 1 domain produksi milik pembeli.',
+            'summary' => 'Untuk penggunaan pada 1 entitas bisnis atau 1 domain produksi milik klien.',
             'includes' => [
-                'Source code lengkap atau paket instalasi sesuai produk',
+                'Source code lengkap atau paket instalasi sesuai ruang lingkup produk',
                 'Dokumentasi instalasi & panduan pengguna (Bahasa Indonesia)',
                 'Pembaruan minor & perbaikan bug selama 6 bulan',
-                'Dukungan teknis instalasi awal via email/tiket',
+                'Dukungan teknis instalasi awal via email/WhatsApp resmi',
             ],
         ],
         'extended' => [
@@ -63,8 +63,6 @@ return [
             ],
         ],
     ],
-
-    'simulation_notice' => 'Platform ini menampilkan alur pemesanan dan demo interaktif dalam mode simulasi. Integrasi payment gateway otomatis dan portal unduhan pelanggan dapat disambungkan pada tahap produksi.',
 
     'splash' => [
         'enabled' => true,

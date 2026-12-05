@@ -44,12 +44,12 @@ export const Footer = ({
                             </a>
                         </li>
                         <li>
-                            <a href={routes.productsIndex} className="text-white/80 hover:text-white">
-                                Katalog Produk
+                            <a href={`${routes.home}#kategori-produk`} className="text-white/80 hover:text-white">
+                                Kategori Solusi
                             </a>
                         </li>
                         <li>
-                            <a href={routes.about} className="text-white/80 hover:text-white">
+                            <a href={`${routes.home}#tentang-kami`} className="text-white/80 hover:text-white">
                                 Tentang Kami
                             </a>
                         </li>
@@ -59,8 +59,8 @@ export const Footer = ({
                             </a>
                         </li>
                         <li>
-                            <a href={routes.cartIndex} className="text-white/80 hover:text-white">
-                                Keranjang Pemesanan
+                            <a href={`${routes.home}#portofolio-proyek`} className="text-white/80 hover:text-white">
+                                Portofolio Proyek
                             </a>
                         </li>
                     </ul>
@@ -74,7 +74,7 @@ export const Footer = ({
                         {categories.map((category) => (
                             <li key={category.slug}>
                                 <a
-                                    href={category.url ?? `${routes.productsIndex}?kategori=${category.slug}`}
+                                    href={category.url ?? `${routes.contactIndex}?topik=konsultasi-bisnis&produk=${encodeURIComponent(category.name)}`}
                                     className="text-white/80 hover:text-white"
                                 >
                                     {category.name}

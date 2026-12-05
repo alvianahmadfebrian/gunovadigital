@@ -12,14 +12,14 @@
                 Halaman Tidak Ditemukan
             </h1>
             <p class="text-sm sm:text-base text-slate-dark leading-relaxed">
-                Tautan yang Anda buka mungkin telah berpindah atau produk yang dicari sudah tidak tersedia. Silakan kembali ke beranda atau telusuri katalog kami.
+                Tautan yang Anda buka mungkin telah berpindah atau tidak lagi tersedia. Silakan kembali ke beranda atau lihat portofolio kami.
             </p>
             <div class="pt-3 flex flex-wrap justify-center gap-3">
                 <a href="{{ route('home') }}" class="px-5 py-2.5 text-sm font-semibold text-white bg-navy hover:bg-blue-deep rounded-xs">
                     Kembali ke Beranda
                 </a>
-                <a href="{{ route('products.index') }}" class="px-5 py-2.5 text-sm font-semibold text-navy border border-border-strong hover:border-navy rounded-xs">
-                    Lihat Katalog Produk
+                <a href="{{ route('home') }}#portofolio-proyek" class="px-5 py-2.5 text-sm font-semibold text-navy border border-border-strong hover:border-navy rounded-xs">
+                    Lihat Portofolio
                 </a>
             </div>
         </div>

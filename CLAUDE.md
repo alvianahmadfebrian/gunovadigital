@@ -146,3 +146,29 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+<gunova-project-rules>
+## Batasan Ruang Lingkup Proyek GUNOVA DIGITAL
+
+GUNOVA DIGITAL merupakan website **Company Portfolio**, **Digital Product Showcase**, dan **Lead Generation**.
+
+Website ini hanya digunakan untuk memperkenalkan brand, mempromosikan produk dan layanan digital, menampilkan portofolio, serta mengarahkan calon klien menuju konsultasi (`/kontak` atau WhatsApp resmi di `config/gunova.php`).
+
+DILARANG mengembangkan fitur berikut tanpa instruksi eksplisit dari pemilik proyek:
+- Aplikasi demo untuk setiap produk.
+- Dashboard simulasi produk.
+- Sistem operasional ERP, CRM, POS, HRIS, LMS, atau produk lainnya di dalam repositori ini.
+- Marketplace.
+- Shopping cart / keranjang belanja.
+- Checkout.
+- Payment gateway.
+- Sistem pembelian otomatis atau portal unduhan pasca-bayar.
+- Data proyek, jumlah pengguna, testimoni, atau pelanggan fiktif.
+
+Aturan representasi & arsitektur:
+- Setiap produk dalam katalog (`config/gunova_products.php`) hanya direpresentasikan melalui data informasi, ilustrasi/gambar konseptual, deskripsi, fitur, manfaat, target pengguna, teknologi/platform, status pengembangan jujur (`Tersedia`, `Proyek Selesai`, `Dalam Pengembangan`, `Konsep Produk`, `Pengembangan Sesuai Permintaan`), dan CTA konsultasi.
+- Pertahankan 10 kategori produk digital di `config/gunova_products.php` (`bisnis-perusahaan`, `pendidikan`, `umkm-perdagangan`, `undangan-digital-event`, `website-web-development`, `mobile-application`, `automation-integration`, `digital-templates-assets`, `ai-based-products`, `saas`) menggunakan `category_slugs` tanpa duplikasi record produk.
+- Implementasi produk yang sesungguhnya harus berada pada proyek atau repository terpisah.
+- Prioritaskan desain premium, performa, SEO, pengalaman pengguna, branding, kemudahan pemeliharaan, dan konversi calon klien.
+- Jangan memperluas ruang lingkup proyek berdasarkan asumsi pribadi.
+</gunova-project-rules>

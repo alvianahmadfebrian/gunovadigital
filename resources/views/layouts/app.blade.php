@@ -68,9 +68,6 @@
                     <span class="font-medium">{{ session('status') }}</span>
                 </div>
                 <div class="flex items-center gap-4 shrink-0">
-                    <a href="{{ route('cart.index') }}" class="text-blue-electric hover:text-blue-electric-hover font-semibold underline underline-offset-4">
-                        Lihat Keranjang ({{ $cartCount }})
-                    </a>
                     <button type="button" onclick="document.getElementById('flash-status')?.remove()" class="text-slate hover:text-navy text-xs font-medium cursor-pointer" aria-label="Tutup notifikasi">
                         Tutup
                     </button>

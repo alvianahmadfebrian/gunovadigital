@@ -1,9 +1,11 @@
 @php
+    $homeUrl = route('home');
     $navItems = [
-        ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
-        ['label' => 'Produk', 'href' => route('products.index'), 'active' => request()->routeIs('products.*')],
-        ['label' => 'Tentang Kami', 'href' => route('about'), 'active' => request()->routeIs('about')],
-        ['label' => 'Kontak', 'href' => route('contact.index'), 'active' => request()->routeIs('contact.*')],
+        ['label' => 'Beranda', 'href' => $homeUrl . '#hero-section', 'active' => request()->routeIs('home')],
+        ['label' => 'Solusi', 'href' => $homeUrl . '#kategori-produk', 'active' => false],
+        ['label' => 'Portofolio', 'href' => $homeUrl . '#portofolio-proyek', 'active' => false],
+        ['label' => 'Tentang Kami', 'href' => $homeUrl . '#tentang-kami', 'active' => false],
+        ['label' => 'Kontak', 'href' => $homeUrl . '#kontak', 'active' => request()->routeIs('contact.*')],
     ];
     $consultationHref = route('contact.index', ['topik' => 'konsultasi-bisnis']);
 @endphp
@@ -44,26 +46,8 @@
                 @endforeach
             </ul>
 
-            {{-- Right: Cart icon + Konsultasi CTA (Syntra pill button) --}}
+            {{-- Right: Konsultasi CTA (Syntra pill button) --}}
             <div class="flex items-center gap-2 sm:gap-3">
-                <a
-                    href="{{ route('cart.index') }}"
-                    title="Keranjang Pemesanan"
-                    aria-label="Keranjang pemesanan ({{ $cartCount }} item)"
-                    class="relative inline-flex size-10 items-center justify-center rounded-full text-navy transition-colors duration-200 hover:bg-navy/[0.05] hover:text-blue-electric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-electric sm:size-11"
-                >
-                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="8" cy="21" r="1" />
-                        <circle cx="19" cy="21" r="1" />
-                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
-                    </svg>
-                    @if ($cartCount > 0)
-                        <span class="absolute -top-0.5 -right-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-blue-electric px-1 text-[10.5px] font-semibold leading-none text-white ring-2 ring-white">
-                            {{ $cartCount }}
-                        </span>
-                    @endif
-                </a>
-
                 <a
                     href="{{ $consultationHref }}"
                     class="gunova-flip inline-flex h-11 items-center rounded-full bg-navy px-5 text-[14.5px] font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-electric sm:h-12 sm:px-6 sm:text-[15.5px]"
@@ -120,20 +104,6 @@
                         </a>
                     </li>
                 @endforeach
-                <li>
-                    <a
-                        href="{{ route('cart.index') }}"
-                        data-mobile-nav-link
-                        class="flex h-12 items-center justify-between text-[16px] text-navy hover:text-blue-electric"
-                    >
-                        <span>Keranjang</span>
-                        @if ($cartCount > 0)
-                            <span class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-electric px-1.5 text-[11px] font-semibold text-white">
-                                {{ $cartCount }}
-                            </span>
-                        @endif
-                    </a>
-                </li>
             </ul>
         </div>
     </div>

@@ -1,6 +1,11 @@
 @import 'tailwindcss';
 @import './splash-screen.css';
 @import './navbar.css';
+@import './category-section.css';
+@import './portfolio-section.css';
+@import './why-choose-section.css';
+@import './process-section.css';
+@import './tech-stack-section.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

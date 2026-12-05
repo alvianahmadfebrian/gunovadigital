@@ -8,7 +8,7 @@ export const COPY = {
     accentWord: 'Anda.',
     body: 'GUNOVA DIGITAL mengembangkan aplikasi berbasis web, sistem informasi, dashboard administrasi, dan berbagai solusi perangkat lunak yang membantu operasional bisnis berjalan lebih praktis, efisien, dan terorganisir.',
     primaryCta: 'Jelajahi Produk',
-    secondaryCta: 'Lihat Demo',
+    secondaryCta: 'Lihat Portofolio',
     hintDesktop: 'Arahkan kursor untuk melihat cara kerjanya',
     hintTouch: 'Ketuk untuk melihat cara kerjanya',
     coreAriaLabel: 'Arsitektur core GUNOVA DIGITAL: arahkan kursor atau ketuk untuk melihat 5 tahapan kerja',

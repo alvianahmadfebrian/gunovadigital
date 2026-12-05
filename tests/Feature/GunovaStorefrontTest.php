@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\ContactInquiry;
-use App\Models\OrderRequest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -24,56 +23,38 @@ class GunovaStorefrontTest extends TestCase
         $response->assertInertia(fn (Assert $page) => $page
             ->component('home', false)
             ->where('brandName', 'GUNOVA DIGITAL')
-            ->where('cartCount', 0)
-            ->has('categories', 5)
-            ->has('featuredProducts', 4)
-            ->where('spotlightProduct.slug', 'kasirflow-pos')
-            ->where('spotlightProduct.demo_url', route('products.demo', 'kasirflow-pos'))
-            ->where('routes.productsIndex', route('products.index'))
+            ->has('categories', 10)
+            ->has('portfolioProjects', 6)
+            ->where('portfolioProjects.0.title', 'Proats Music Center - Catalog Store')
+            ->where('portfolioProjects.0.external_url', 'https://catalog.proatsmusiccenter.com/')
+            ->where('portfolioProjects.2.title', 'E-Voters.id')
+            ->where('portfolioProjects.2.external_url', 'https://e-voters.id/')
+            ->where('portfolioProjects.3.status', 'Konsep Produk')
+            ->where('portfolioProjects.3.external_url', null)
+            ->where('routes.contactIndex', route('contact.index'))
+            ->missing('productsIndex')
+            ->missing('cartCount')
+            ->missing('routes.about')
+            ->missing('routes.portfolioIndex')
+            ->missing('routes.productsIndex')
+            ->missing('routes.cartIndex')
         );
     }
 
-    public function test_catalog_supports_search_category_price_and_empty_state(): void
+    public function test_removed_pages_catalog_demo_and_cart_routes_return_not_found(): void
     {
-        $allResponse = $this->get(route('products.index'));
-        $allResponse->assertOk();
-        $allResponse->assertSee('KasirFlow POS');
-        $allResponse->assertSee('CorporateGrid Web Template');
-
-        $filteredResponse = $this->get(route('products.index', [
-            'kategori' => 'source-code',
-            'harga' => 'under-750k',
-        ]));
-        $filteredResponse->assertOk();
-        $filteredResponse->assertSee('Gunova Admin Kit');
-        $filteredResponse->assertDontSee('KasirFlow POS');
-
-        $emptyResponse = $this->get(route('products.index', [
-            'q' => 'produk-tidak-mungkin-ada-xyz',
-        ]));
-        $emptyResponse->assertOk();
-        $emptyResponse->assertSee('Produk Tidak Ditemukan');
+        $this->get('/tentang-kami')->assertNotFound();
+        $this->get('/portofolio')->assertNotFound();
+        $this->get('/produk')->assertNotFound();
+        $this->get('/produk/kasirflow-pos')->assertNotFound();
+        $this->get('/demo/kasirflow-pos')->assertNotFound();
+        $this->get('/keranjang')->assertNotFound();
+        $this->post('/keranjang/tambah', ['slug' => 'kasirflow-pos'])->assertNotFound();
+        $this->post('/checkout')->assertNotFound();
     }
 
-    public function test_product_detail_and_demo_pages_render_and_return_404_for_unknown_slug(): void
+    public function test_legal_pages_render_successfully(): void
     {
-        $detail = $this->get(route('products.show', 'kasirflow-pos'));
-        $detail->assertOk();
-        $detail->assertSee('KasirFlow POS');
-        $detail->assertSee('Persyaratan Sistem');
-        $detail->assertSee('File yang Diperoleh Pelanggan');
-
-        $demo = $this->get(route('products.demo', 'kasirflow-pos'));
-        $demo->assertOk();
-        $demo->assertSee('Mode Simulasi Demo');
-        $demo->assertSee('Struk Transaksi Aktif');
-
-        $this->get(route('products.show', 'slug-tidak-ada'))->assertNotFound();
-    }
-
-    public function test_about_and_legal_pages_render_successfully(): void
-    {
-        $this->get(route('about'))->assertOk()->assertSee('Pendekatan Pengembangan Produk');
         $this->get(route('legal.privacy'))->assertOk()->assertSee('Kebijakan Privasi');
         $this->get(route('legal.terms'))->assertOk()->assertSee('Syarat dan Ketentuan');
         $this->get(route('legal.license'))->assertOk()->assertSee('Informasi Lisensi Produk');
@@ -81,6 +62,10 @@ class GunovaStorefrontTest extends TestCase
 
     public function test_contact_form_validates_input_and_persists_inquiry(): void
     {
+        $this->get(route('contact.index', ['topik' => 'konsultasi-bisnis', 'produk' => 'Bisnis & Perusahaan']))
+            ->assertOk()
+            ->assertSee('Bisnis &amp; Perusahaan', false);
+
         $invalid = $this->post(route('contact.store'), [
             'name' => 'A',
             'email' => 'bukan-email',
@@ -95,8 +80,8 @@ class GunovaStorefrontTest extends TestCase
             'whatsapp' => '081234567890',
             'company' => 'CV Sinar Maju',
             'topic' => 'konsultasi-bisnis',
-            'product_interest' => 'KasirFlow POS',
-            'message' => 'Kami membutuhkan sistem kasir untuk dua gerai ritel di Surabaya.',
+            'product_interest' => 'Bisnis & Perusahaan',
+            'message' => 'Kami membutuhkan sistem informasi operasional untuk perusahaan kami.',
         ]);
 
         $valid->assertRedirect(route('contact.index'));
@@ -105,72 +90,23 @@ class GunovaStorefrontTest extends TestCase
         $this->assertDatabaseHas(ContactInquiry::class, [
             'email' => 'budi@contohbisnis.id',
             'topic' => 'konsultasi-bisnis',
-            'product_interest' => 'KasirFlow POS',
+            'product_interest' => 'Bisnis & Perusahaan',
         ]);
     }
 
-    public function test_cart_add_remove_and_simulated_checkout_flow(): void
+    public function test_navbar_tracks_active_route_and_links_to_home_sections(): void
     {
-        $addResponse = $this->post(route('cart.add'), [
-            'slug' => 'kasirflow-pos',
-            'license' => 'extended',
-            'redirect_to' => 'cart',
-        ]);
-        $addResponse->assertRedirect(route('cart.index'));
-
-        $cartPage = $this->get(route('cart.index'));
-        $cartPage->assertOk();
-        $cartPage->assertSee('KasirFlow POS');
-        $cartPage->assertSee('Rp 2.890.000');
-
-        $checkoutResponse = $this->post(route('checkout.store'), [
-            'customer_name' => 'Rina Kartika',
-            'customer_email' => 'rina@tokokita.id',
-            'customer_whatsapp' => '081298765432',
-            'business_name' => 'Toko Kita Mandiri',
-            'notes' => 'Mohon panduan instalasi awal.',
-        ]);
-
-        $order = OrderRequest::first();
-        $this->assertNotNull($order);
-        $this->assertSame(2890000, $order->total_amount);
-        $checkoutResponse->assertRedirect(route('checkout.success', ['referenceCode' => $order->reference_code]));
-
-        $this->get(route('checkout.success', ['referenceCode' => $order->reference_code]))
-            ->assertOk()
-            ->assertSee($order->reference_code)
-            ->assertSee('Rina Kartika');
-
-        $this->post(route('cart.add'), [
-            'slug' => 'corporategrid-template',
-            'license' => 'standard',
-            'redirect_to' => 'cart',
-        ])->assertRedirect(route('cart.index'));
-
-        $this->delete(route('cart.remove', 'corporategrid-template:standard'))
-            ->assertRedirect(route('cart.index'));
-
-        $this->get(route('cart.index'))->assertSee('Keranjang Pemesanan Kosong');
-    }
-
-    public function test_floating_navbar_tracks_active_route_and_cart_badge(): void
-    {
-        $catalog = $this->get(route('products.index'));
-        $catalog->assertOk();
-        $catalog->assertSee('id="gunova-navbar"', false);
-        $catalog->assertSee('id="gunova-navbar-bar"', false);
-        $catalog->assertSee('Keranjang pemesanan (0 item)', false);
-        $catalog->assertSee('href="'.route('products.index').'"', false);
-        $catalog->assertSee('data-nav-active="true"', false);
-
-        $this->post(route('cart.add'), [
-            'slug' => 'kasirflow-pos',
-            'license' => 'standard',
-            'redirect_to' => 'back',
-        ]);
-
-        $about = $this->get(route('about'));
-        $about->assertOk();
-        $about->assertSee('Keranjang pemesanan (1 item)', false);
+        $contact = $this->get(route('contact.index'));
+        $contact->assertOk();
+        $contact->assertSee('id="gunova-navbar"', false);
+        $contact->assertSee('id="gunova-navbar-bar"', false);
+        $contact->assertSee('href="'.route('home').'#hero-section"', false);
+        $contact->assertSee('href="'.route('home').'#kategori-produk"', false);
+        $contact->assertSee('href="'.route('home').'#portofolio-proyek"', false);
+        $contact->assertSee('href="'.route('home').'#tentang-kami"', false);
+        $contact->assertSee('href="'.route('home').'#kontak"', false);
+        $contact->assertSee('data-nav-active="true"', false);
+        $contact->assertDontSee('Keranjang pemesanan');
+        $contact->assertDontSee('/produk"');
     }
 }

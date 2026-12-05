@@ -17,8 +17,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('*', function (ViewInstance $view): void {
-            $rawCart = session('gunova_cart', []);
-            $view->with('cartCount', is_array($rawCart) ? count($rawCart) : 0);
             $view->with('brand', config('gunova'));
         });
     }

@@ -41,15 +41,13 @@ class ProductCatalog
     }
 
     /**
-     * Get products featured in the hero interactive preview switcher.
+     * Get curated portfolio & project items grouped cleanly by factual status.
      *
      * @return Collection<int, array<string, mixed>>
      */
-    public function heroShowcase(): Collection
+    public function portfolioProjects(): Collection
     {
-        return $this->all()
-            ->where('is_featured_hero', true)
-            ->values();
+        return collect(config('gunova_products.portfolio_projects', []))->values();
     }
 
     /**
@@ -101,7 +99,11 @@ class ProductCatalog
         }
 
         if ($category !== null && $category !== '' && $category !== 'semua') {
-            $items = $items->where('category_slug', $category);
+            $items = $items->filter(function (array $product) use ($category): bool {
+                $slugs = $product['category_slugs'] ?? [$product['category_slug']];
+
+                return in_array($category, $slugs, true);
+            });
         }
 
         if ($priceRange !== null && $priceRange !== '' && $priceRange !== 'semua') {

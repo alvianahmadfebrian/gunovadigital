@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react';
-import { ArrowRight, Menu, ShoppingCart, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { SharedPageProps } from '@/types';
 
@@ -18,19 +18,20 @@ const FlipLabel = ({ children, className }: { children: ReactNode; className?: s
 export const Navbar = ({
     brandName,
     brand,
-    cartCount,
     routes,
-}: Pick<SharedPageProps, 'brandName' | 'brand' | 'cartCount' | 'routes'>) => {
+}: Pick<SharedPageProps, 'brandName' | 'brand' | 'routes'>) => {
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
+    const [activeSection, setActiveSection] = useState('#hero-section');
     const wrapRef = useRef<HTMLElement>(null);
     const reduce = useReducedMotion() ?? false;
 
     const navItems = [
-        { label: 'Beranda', href: routes.home, active: true },
-        { label: 'Produk', href: routes.productsIndex, active: false },
-        { label: 'Tentang Kami', href: routes.about, active: false },
-        { label: 'Kontak', href: routes.contactIndex, active: false },
+        { label: 'Beranda', href: '#hero-section', active: activeSection === '#hero-section' },
+        { label: 'Solusi', href: '#kategori-produk', active: activeSection === '#kategori-produk' },
+        { label: 'Portofolio', href: '#portofolio-proyek', active: activeSection === '#portofolio-proyek' },
+        { label: 'Tentang Kami', href: '#tentang-kami', active: activeSection === '#tentang-kami' },
+        { label: 'Kontak', href: '#kontak', active: activeSection === '#kontak' },
     ];
 
     const consultationHref = `${routes.contactIndex}?topik=konsultasi-bisnis`;
@@ -40,6 +41,36 @@ export const Navbar = ({
         handleScroll();
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    useEffect(() => {
+        const sectionIds = ['hero-section', 'kategori-produk', 'portofolio-proyek', 'tentang-kami', 'kontak'];
+        const elements = sectionIds
+            .map((id) => document.getElementById(id))
+            .filter((el): el is HTMLElement => el !== null);
+
+        if (elements.length === 0 || typeof IntersectionObserver === 'undefined') {
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const visible = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+                if (visible?.target.id) {
+                    setActiveSection(`#${visible.target.id}`);
+                }
+            },
+            {
+                rootMargin: '-28% 0px -52% 0px',
+                threshold: [0.1, 0.25, 0.5],
+            },
+        );
+
+        elements.forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
     }, []);
 
     useEffect(() => {
@@ -116,22 +147,8 @@ export const Navbar = ({
                             ))}
                         </ul>
 
-                        {/* Right: Cart icon + Konsultasi CTA (Syntra pill button) */}
+                        {/* Right: Konsultasi CTA (Syntra pill button) */}
                         <div className="flex items-center gap-2 sm:gap-3">
-                            <a
-                                href={routes.cartIndex}
-                                title="Keranjang Pemesanan"
-                                aria-label={`Keranjang pemesanan (${cartCount} item)`}
-                                className="relative inline-flex size-10 items-center justify-center rounded-full text-navy transition-colors duration-200 hover:bg-navy/[0.05] hover:text-blue-electric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-electric sm:size-11"
-                            >
-                                <ShoppingCart className="size-5" strokeWidth={1.75} aria-hidden />
-                                {cartCount > 0 && (
-                                    <span className="absolute -top-0.5 -right-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-blue-electric px-1 text-[10.5px] font-semibold leading-none text-white ring-2 ring-white">
-                                        {cartCount}
-                                    </span>
-                                )}
-                            </a>
-
                             <a
                                 href={consultationHref}
                                 className="gunova-flip inline-flex h-11 items-center rounded-full bg-navy px-5 text-[14.5px] font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-electric sm:h-12 sm:px-6 sm:text-[15.5px]"
@@ -186,20 +203,6 @@ export const Navbar = ({
                                             </a>
                                         </li>
                                     ))}
-                                    <li>
-                                        <a
-                                            href={routes.cartIndex}
-                                            onClick={() => setOpen(false)}
-                                            className="flex h-12 items-center justify-between text-[16px] text-navy hover:text-blue-electric"
-                                        >
-                                            <span>Keranjang</span>
-                                            {cartCount > 0 && (
-                                                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-electric px-1.5 text-[11px] font-semibold text-white">
-                                                    {cartCount}
-                                                </span>
-                                            )}
-                                        </a>
-                                    </li>
                                 </ul>
                             </m.div>
                         )}

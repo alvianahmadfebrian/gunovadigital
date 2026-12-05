@@ -16,7 +16,7 @@ class ContactController extends Controller
     public function index(Request $request): View
     {
         return view('pages.contact', [
-            'products' => $this->catalog->all(),
+            'categories' => $this->catalog->categories(),
             'selectedProduct' => $request->string('produk')->toString(),
             'selectedTopic' => $request->string('topik', 'pertanyaan-produk')->toString(),
         ]);
