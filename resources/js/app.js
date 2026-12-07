@@ -102,9 +102,54 @@ function initFormLoadingStates() {
     });
 }
 
+function initGunovaFooter() {
+    const svg = document.querySelector('[data-hover-footer-svg]');
+    if (!svg) {
+        return;
+    }
+
+    const mask = svg.querySelector('#gunovaBladeRevealMask');
+    const ghost = svg.querySelector('[data-hover-ghost]');
+    const reveal = svg.querySelector('[data-hover-reveal]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    svg.addEventListener('mouseenter', () => {
+        if (ghost) {
+            ghost.style.opacity = '0.75';
+        }
+        if (reveal && !reduceMotion) {
+            reveal.style.opacity = '1';
+        }
+    });
+
+    svg.addEventListener('mouseleave', () => {
+        if (ghost) {
+            ghost.style.opacity = '0';
+        }
+        if (reveal) {
+            reveal.style.opacity = '0';
+        }
+    });
+
+    svg.addEventListener('mousemove', (e) => {
+        if (!mask || reduceMotion) {
+            return;
+        }
+        const rect = svg.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) {
+            return;
+        }
+        const cx = ((e.clientX - rect.left) / rect.width) * 100;
+        const cy = ((e.clientY - rect.top) / rect.height) * 100;
+        mask.setAttribute('cx', `${cx}%`);
+        mask.setAttribute('cy', `${cy}%`);
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initGunovaSplashScreen();
     initFloatingNavbar();
+    initGunovaFooter();
     initTabGroup(
         '.hero-preview-tab',
         'data-hero-tab',

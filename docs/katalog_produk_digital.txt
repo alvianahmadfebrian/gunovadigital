@@ -1,0 +1,123 @@
+KATALOG PRODUK DIGITAL Pengelompokan Produk Berdasarkan Kategori
+
+Dokumen ini berisi pengelompokan awal produk digital yang dapat
+dikembangkan dan dijual. Setiap kategori hanya memuat beberapa produk
+utama agar katalog tetap fokus dan mudah dikembangkan.
+
+1.  BISNIS & PERUSAHAAN (BUSINESS SOLUTIONS) Target pasar: perusahaan,
+    startup, distributor, dan organisasi bisnis.
+
+-   ERP System — mengintegrasikan proses operasional perusahaan.
+-   CRM System — mengelola data dan hubungan pelanggan.
+-   HRIS — mengelola data, administrasi, dan aktivitas karyawan.
+-   Inventory Management System — mengelola stok dan persediaan.
+-   Project Management System — mengelola proyek, tugas, dan progres
+    pekerjaan.
+
+2.  PENDIDIKAN (EDUCATION SOLUTIONS) Target pasar: sekolah, perguruan
+    tinggi, lembaga kursus, dan yayasan pendidikan.
+
+-   School Management System — mengelola administrasi dan operasional
+    sekolah.
+-   Sistem Informasi Akademik (SIAKAD) — mengelola data akademik siswa
+    atau mahasiswa.
+-   Learning Management System (LMS) — menyediakan pembelajaran secara
+    online.
+-   Attendance System — mencatat kehadiran siswa dan guru.
+-   PPDB/SPMB System — mengelola proses penerimaan peserta didik baru.
+
+3.  UMKM & PERDAGANGAN (UMKM & RETAIL SOLUTIONS) Target pasar: toko,
+    kafe, restoran, laundry, barbershop, dan usaha kecil-menengah.
+
+-   POS/Kasir Digital — mencatat transaksi penjualan.
+-   Inventory Management — mengelola stok barang.
+-   Digital Product Catalog — menampilkan katalog produk secara online.
+-   Online Store — menyediakan toko online untuk penjualan produk.
+-   Business Management System — mengelola aktivitas usaha dalam satu
+    sistem.
+
+4.  UNDANGAN DIGITAL & EVENT (EVENT SOLUTIONS) Target pasar: individu,
+    pasangan pengantin, wedding organizer, dan event organizer.
+
+-   Digital Wedding Invitation — undangan pernikahan berbasis website.
+-   Digital Event Invitation — undangan untuk acara atau kegiatan.
+-   RSVP & Guest Management — mengelola konfirmasi kehadiran dan data
+    tamu.
+-   Event Registration System — mengelola pendaftaran peserta acara.
+-   Event Ticketing System — mengelola penjualan dan validasi tiket.
+
+5.  WEBSITE & WEB DEVELOPMENT Target pasar: perusahaan, UMKM, sekolah,
+    organisasi, startup, dan profesional.
+
+-   Company Profile Website — menampilkan profil dan informasi
+    perusahaan.
+-   School Website — menyediakan informasi resmi sekolah.
+-   Business Landing Page — halaman promosi produk atau layanan.
+-   E-Commerce Website — platform penjualan produk secara online.
+-   Custom Web Application — aplikasi web sesuai kebutuhan pelanggan.
+
+6.  MOBILE APPLICATION Target pasar: perusahaan, UMKM, institusi
+    pendidikan, dan startup.
+
+-   POS Mobile App — aplikasi kasir melalui perangkat mobile.
+-   Business Management App — aplikasi untuk memantau operasional usaha.
+-   Attendance App — aplikasi pencatatan kehadiran.
+-   Education App — aplikasi pendukung aktivitas belajar.
+-   Customer App — aplikasi layanan dan interaksi pelanggan.
+
+7.  AUTOMATION & INTEGRATION Target pasar: UMKM, perusahaan, startup,
+    dan agensi.
+
+-   WhatsApp Business Automation — otomatisasi pesan dan notifikasi
+    WhatsApp.
+-   Workflow Automation — otomatisasi alur kerja berulang.
+-   Email Automation — pengiriman email otomatis berdasarkan aktivitas
+    tertentu.
+-   API Integration — menghubungkan beberapa aplikasi atau sistem.
+-   Report Automation — membuat dan mengirim laporan secara otomatis.
+
+8.  DIGITAL TEMPLATES & ASSETS Target pasar: freelancer, mahasiswa,
+    UMKM, content creator, desainer, dan perusahaan.
+
+-   Website Templates — template website siap pakai.
+-   Admin Dashboard Templates — template antarmuka dashboard admin.
+-   Canva Templates — template desain untuk kebutuhan promosi dan
+    bisnis.
+-   Presentation & Document Templates — template presentasi, proposal,
+    dan dokumen.
+-   Laravel/Flutter Starter Kits — kerangka awal proyek aplikasi.
+
+9.  AI-BASED PRODUCTS Target pasar: UMKM, perusahaan, startup, lembaga
+    pendidikan, dan profesional.
+
+-   AI Customer Service Chatbot — menjawab pertanyaan pelanggan secara
+    otomatis.
+-   AI Document Generator — membantu membuat dokumen dari instruksi
+    pengguna.
+-   AI Knowledge Assistant — menjawab pertanyaan berdasarkan dokumen
+    atau basis pengetahuan.
+-   AI Content Assistant — membantu menyusun ide dan konten.
+-   AI Data Analyzer — membantu menganalisis dan merangkum data.
+
+10. SAAS (SOFTWARE AS A SERVICE) Target pasar: UMKM, perusahaan,
+    sekolah, dan pengguna individu. Catatan: SaaS merupakan model
+    penyediaan dan penjualan software berbasis langganan, bukan kategori
+    industri. Produk dari kategori lain dapat dikembangkan menjadi SaaS.
+
+-   POS SaaS — layanan kasir berbasis langganan.
+-   School Management SaaS — sistem manajemen sekolah berbasis
+    langganan.
+-   Digital Invitation SaaS — platform pembuatan undangan digital.
+-   CRM SaaS — layanan pengelolaan pelanggan berbasis langganan.
+-   Booking SaaS — layanan reservasi online untuk berbagai usaha.
+
+CATATAN PENGELOMPOKAN - Satu produk dapat memiliki keterkaitan dengan
+lebih dari satu kategori. Contohnya, POS termasuk UMKM & Perdagangan,
+dapat tersedia sebagai Mobile Application, dan dapat dijual menggunakan
+model SaaS. - Website & Web Development, Mobile Application, Automation
+& Integration, Digital Templates & Assets, dan AI-Based Products lebih
+menggambarkan bentuk solusi atau teknologi. Sementara Bisnis &
+Perusahaan, Pendidikan, UMKM & Perdagangan, dan Undangan Digital & Event
+lebih menggambarkan kebutuhan atau segmen pasar. - Tidak perlu
+mengembangkan semua produk sekaligus. Mulailah dari beberapa produk yang
+paling memungkinkan dibuat, diuji ke calon pelanggan, dan dipelihara.

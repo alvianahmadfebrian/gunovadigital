@@ -6,6 +6,9 @@
 @import './why-choose-section.css';
 @import './process-section.css';
 @import './tech-stack-section.css';
+@import './service-plans-section.css';
+@import './cta-section.css';
+@import './footer-section.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
