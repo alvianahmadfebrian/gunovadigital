@@ -12,10 +12,10 @@ return [
     ],
 
     'contact' => [
-        'email' => 'halo@gunovadigital.id',
-        'support_email' => 'dukungan@gunovadigital.id',
-        'whatsapp_number' => '6281234567890',
-        'whatsapp_display' => '+62 812-3456-7890',
+        'email' => 'gunovadigital@gmail.com',
+        'support_email' => 'gunovadigital@gmail.com',
+        'whatsapp_number' => '6288907128113',
+        'whatsapp_display' => '+62 889-0712-8113',
         'location' => 'Indonesia (Operasional Daring Nasional)',
         'hours' => 'Senin – Jumat, 09.00 – 17.00 WIB',
         'response_sla' => 'Balasan pertanyaan produk maksimal 1 hari kerja',
@@ -23,19 +23,19 @@ return [
 
     'social' => [
         [
-            'name' => 'GitHub',
-            'handle' => '@gunovadigital',
-            'url' => 'https://github.com/gunovadigital',
-        ],
-        [
-            'name' => 'LinkedIn',
-            'handle' => 'GUNOVA DIGITAL',
-            'url' => 'https://linkedin.com/company/gunova-digital',
-        ],
-        [
             'name' => 'Instagram',
-            'handle' => '@gunovadigital.id',
-            'url' => 'https://instagram.com/gunovadigital.id',
+            'handle' => '@gunovadigital',
+            'url' => 'https://www.instagram.com/gunovadigital?bqrl=aXphZ2hwaDdyZTUw',
+        ],
+        [
+            'name' => 'Facebook',
+            'handle' => 'GUNOVA DIGITAL',
+            'url' => 'https://www.facebook.com/share/1bGCotmzDe/',
+        ],
+        [
+            'name' => 'TikTok',
+            'handle' => '@gunovadigital',
+            'url' => 'https://www.tiktok.com/@gunovadigital',
         ],
     ],
 

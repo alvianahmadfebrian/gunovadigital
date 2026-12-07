@@ -5,9 +5,9 @@
         ['label' => 'Solusi', 'href' => $homeUrl . '#kategori-produk', 'active' => false],
         ['label' => 'Portofolio', 'href' => $homeUrl . '#portofolio-proyek', 'active' => false],
         ['label' => 'Tentang Kami', 'href' => $homeUrl . '#tentang-kami', 'active' => false],
-        ['label' => 'Kontak', 'href' => $homeUrl . '#kontak', 'active' => request()->routeIs('contact.*')],
+        ['label' => 'Kontak', 'href' => route('contact.index'), 'active' => request()->routeIs('contact.*')],
     ];
-    $consultationHref = route('contact.index', ['topik' => 'konsultasi-bisnis']);
+    $consultationHref = route('contact.index', ['topik' => 'konsultasi-bisnis']) . '#konsultasi';
 @endphp
 
 <header id="gunova-navbar" data-splash-reveal class="sticky top-0 z-40">

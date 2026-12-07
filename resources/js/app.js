@@ -1,4 +1,5 @@
 import { initGunovaSplashScreen } from './splash-screen.js';
+import { initGunovaContactPage } from './contact-page.js';
 
 function initFloatingNavbar() {
     const bar = document.getElementById('gunova-navbar-bar');
@@ -150,6 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initGunovaSplashScreen();
     initFloatingNavbar();
     initGunovaFooter();
+    initGunovaContactPage();
     initTabGroup(
         '.hero-preview-tab',
         'data-hero-tab',

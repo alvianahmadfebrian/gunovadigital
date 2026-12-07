@@ -29,7 +29,7 @@ class PageController extends Controller
                 [
                     'heading' => '3. Penyimpanan & Permintaan Penghapusan',
                     'paragraphs' => [
-                        'Data permintaan konsultasi disimpan pada basis data internal selama diperlukan untuk keperluan tindak lanjut dan komunikasi proyek. Anda dapat meminta pembaruan atau penghapusan data kapan saja melalui email resmi halo@gunovadigital.id.',
+                        'Data permintaan konsultasi disimpan pada basis data internal selama diperlukan untuk keperluan tindak lanjut dan komunikasi proyek. Anda dapat meminta pembaruan atau penghapusan data kapan saja melalui email resmi '.config('gunova.contact.email').'.',
                     ],
                 ],
             ],

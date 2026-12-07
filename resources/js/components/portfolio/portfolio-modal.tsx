@@ -57,8 +57,8 @@ export const PortfolioModal = ({
 
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waText)}`;
     const consultationHref = project
-        ? `${contactUrl}?topik=konsultasi-bisnis&produk=${encodeURIComponent(project.title)}`
-        : contactUrl;
+        ? `${contactUrl}?topik=konsultasi-bisnis&proyek=${encodeURIComponent(project.title)}&category=${encodeURIComponent(project.category_slug)}#konsultasi`
+        : `${contactUrl}#konsultasi`;
 
     return (
         <AnimatePresence>

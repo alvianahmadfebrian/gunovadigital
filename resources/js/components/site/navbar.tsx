@@ -31,10 +31,10 @@ export const Navbar = ({
         { label: 'Solusi', href: '#kategori-produk', active: activeSection === '#kategori-produk' },
         { label: 'Portofolio', href: '#portofolio-proyek', active: activeSection === '#portofolio-proyek' },
         { label: 'Tentang Kami', href: '#tentang-kami', active: activeSection === '#tentang-kami' },
-        { label: 'Kontak', href: '#kontak', active: activeSection === '#kontak' },
+        { label: 'Kontak', href: routes.contactIndex, active: activeSection === '#kontak' },
     ];
 
-    const consultationHref = `${routes.contactIndex}?topik=konsultasi-bisnis`;
+    const consultationHref = `${routes.contactIndex}?topik=konsultasi-bisnis#konsultasi`;
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 12);

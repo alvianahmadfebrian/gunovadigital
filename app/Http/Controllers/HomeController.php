@@ -18,8 +18,9 @@ class HomeController extends Controller
                     ...$category,
                     'url' => route('contact.index', [
                         'topik' => 'konsultasi-bisnis',
+                        'category' => $category['slug'],
                         'produk' => $category['name'],
-                    ]),
+                    ]).'#konsultasi',
                 ])
                 ->values()
                 ->all(),

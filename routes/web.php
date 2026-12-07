@@ -8,7 +8,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/kontak', [ContactController::class, 'index'])->name('contact.index');
-Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store');
+Route::post('/kontak', [ContactController::class, 'store'])
+    ->middleware('throttle:contact-inquiry')
+    ->name('contact.store');
 
 Route::get('/kebijakan-privasi', [PageController::class, 'privacy'])->name('legal.privacy');
 Route::get('/syarat-ketentuan', [PageController::class, 'terms'])->name('legal.terms');

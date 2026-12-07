@@ -74,6 +74,40 @@ const SocialBrandIcon = ({ name }: { name: string }) => {
         );
     }
 
+    if (normalized.includes('facebook')) {
+        return (
+            <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-5"
+            >
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+        );
+    }
+
+    if (normalized.includes('tiktok')) {
+        return (
+            <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-5"
+            >
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+            </svg>
+        );
+    }
+
     return <Globe size={20} aria-hidden="true" />;
 };
 
@@ -250,7 +284,7 @@ export const Footer = ({
                     { label: 'Informasi Lisensi', href: routes.legalLicense, pulse: false },
                     {
                         label: 'Konsultasi Proyek',
-                        href: `${routes.contactIndex}?topik=konsultasi-bisnis`,
+                        href: `${routes.contactIndex}?topik=konsultasi-bisnis#konsultasi`,
                         pulse: true,
                     },
                 ],

@@ -54,9 +54,9 @@ const resolveActionHref = (
         case 'portfolio':
             return '#portofolio-proyek';
         case 'contactProduct':
-            return `${contactUrl}?topik=pertanyaan-produk`;
+            return `${contactUrl}?service=ready-to-use&topik=pertanyaan-produk#konsultasi`;
         case 'contactCustom':
-            return `${contactUrl}?topik=konsultasi-bisnis`;
+            return `${contactUrl}?service=custom-development&topik=konsultasi-bisnis#konsultasi`;
     }
 };
 

@@ -11,8 +11,14 @@ use Illuminate\Database\Eloquent\Model;
     'whatsapp',
     'company',
     'topic',
+    'service_type',
     'product_interest',
+    'project_title',
+    'reference_url',
     'message',
+    'timeline',
+    'preferred_contact_time',
+    'source_context',
     'status',
 ])]
 class ContactInquiry extends Model {}

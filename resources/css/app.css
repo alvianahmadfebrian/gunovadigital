@@ -9,6 +9,7 @@
 @import './service-plans-section.css';
 @import './cta-section.css';
 @import './footer-section.css';
+@import './contact-page.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

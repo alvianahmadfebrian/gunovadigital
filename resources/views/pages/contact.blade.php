@@ -1,43 +1,150 @@
 @extends('layouts.app')
 
 @section('title', 'Kontak & Konsultasi — GUNOVA DIGITAL')
-@section('meta_description', 'Hubungi GUNOVA DIGITAL untuk pertanyaan produk, konsultasi kebutuhan sistem bisnis, informasi lisensi agensi, atau dukungan teknis.')
+@section('meta_description', 'Hubungi GUNOVA DIGITAL untuk diskusi kebutuhan proyek, pertanyaan solusi digital siap pakai maupun pengembangan custom.')
+
+@php
+    $currentTopic = old('topic', $selectedTopic ?? 'konsultasi-bisnis');
+    $currentService = old('service_type', $selectedService ?? '');
+    $currentProduct = old('product_interest', $selectedProduct ?? '');
+    $currentProjectTitle = old('project_title', $selectedProjectTitle ?? '');
+    $cleanWhatsapp = preg_replace('/\D+/', '', (string) ($brand['contact']['whatsapp_number'] ?? ''));
+    $whatsappConsultUrl = 'https://wa.me/' . $cleanWhatsapp . '?text=' . urlencode('Halo tim GUNOVA DIGITAL, saya ingin berdiskusi mengenai kebutuhan solusi digital untuk usaha kami.');
+@endphp
 
 @section('content')
-    {{-- Page Header --}}
-    <section class="bg-surface-soft border-b border-border-hairline">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-            <div class="max-w-3xl space-y-3">
-                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-deep">
-                    <span class="w-2 h-2 bg-blue-electric"></span>
-                    <span>Kontak &amp; Konsultasi</span>
-                </div>
-                <h1 class="font-display text-3xl sm:text-4xl font-bold text-navy">
-                    Hubungi Tim GUNOVA DIGITAL
-                </h1>
-                <p class="text-sm sm:text-base text-slate-dark leading-relaxed">
-                    Ajukan pertanyaan terkait spesifikasi produk, konsultasi kesesuaian sistem untuk bisnis Anda, atau permintaan penawaran lisensi multi-cabang.
-                </p>
-            </div>
-        </div>
-    </section>
+    <section id="konsultasi" aria-labelledby="contact-heading" class="gunova-contact-section relative isolate flex flex-1 items-center overflow-x-clip py-16 sm:py-24">
+        <div aria-hidden="true" class="gunova-contact-ambient pointer-events-none absolute inset-0 -z-10"></div>
 
-    <section class="bg-white py-12 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-                {{-- Left Column: Contact Form --}}
-                <div class="lg:col-span-7">
+        <svg
+            aria-hidden="true"
+            width="100%"
+            height="100%"
+            class="gunova-contact-grid-bg pointer-events-none absolute inset-0 -z-10"
+        >
+            <defs>
+                <pattern id="gunova-contact-iso-grid" width="84" height="48" patternUnits="userSpaceOnUse">
+                    <path
+                        d="M0 24L42 0L84 24M0 24L42 48L84 24"
+                        fill="none"
+                        stroke="var(--hero-grid-stroke, var(--color-border-hairline))"
+                        stroke-width="0.85"
+                    />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#gunova-contact-iso-grid)" />
+        </svg>
+
+        <div class="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+            {{-- Left Column: Open Breathable Studio Copy & Simple Details (@kevingirelli/contact-form) --}}
+            <div class="max-w-lg lg:col-span-5 lg:pt-3">
+                <p class="inline-flex w-fit items-center gap-2.5 rounded-xs border border-border-hairline bg-white px-3 py-1.5 text-xs font-semibold tracking-wider uppercase text-navy">
+                    <span aria-hidden="true" class="core-dot size-2 bg-blue-electric"></span>
+                    <span>Kontak &amp; Konsultasi</span>
+                </p>
+
+                <h1 id="contact-heading" class="font-display mt-5 text-3xl leading-[1.12] font-bold tracking-[-0.025em] text-navy sm:text-4xl lg:text-[2.65rem]">
+                    Mari wujudkan <span class="text-blue-electric">ide digital</span> Anda.
+                </h1>
+
+                <p class="mt-4 text-sm leading-relaxed text-slate-dark sm:text-base">
+                    Ada pertanyaan mengenai produk digital atau berencana membangun sistem khusus? Kirimkan ringkasan kebutuhan Anda dan tim kami akan merespons pada hari kerja.
+                </p>
+
+                <ul class="mt-8 space-y-4 text-sm text-slate-dark">
+                    <li class="flex items-center gap-3.5">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-4 shrink-0 text-blue-electric">
+                            <rect width="20" height="16" x="2" y="4" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                        <a href="mailto:{{ $brand['contact']['email'] }}" class="font-medium text-navy underline-offset-4 hover:text-blue-electric hover:underline">
+                            {{ $brand['contact']['email'] }}
+                        </a>
+                        <button
+                            type="button"
+                            data-copy-email="{{ $brand['contact']['email'] }}"
+                            class="cursor-pointer rounded-xs border border-border-hairline bg-white px-2 py-0.5 text-[11px] font-semibold text-blue-deep transition-colors hover:border-blue-electric hover:text-blue-electric"
+                        >
+                            <span data-copy-label>Salin</span>
+                        </button>
+                    </li>
+
+                    <li class="flex items-center gap-3.5">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-4 shrink-0 text-blue-electric">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                        <a
+                            href="{{ $whatsappConsultUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-medium text-navy underline-offset-4 hover:text-blue-electric hover:underline"
+                        >
+                            {{ $brand['contact']['whatsapp_display'] }}
+                        </a>
+                    </li>
+
+                    <li class="flex items-center gap-3.5">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-4 shrink-0 text-blue-electric">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                        <span>{{ $brand['contact']['hours'] }} &middot; {{ $brand['contact']['response_sla'] }}</span>
+                    </li>
+                </ul>
+
+                @if (! empty($brand['social']))
+                    <div class="mt-8 flex items-center gap-3 border-t border-border-hairline pt-6">
+                        @foreach ($brand['social'] as $social)
+                            @php $socialName = strtolower($social['name']); @endphp
+                            <a
+                                href="{{ $social['url'] }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="{{ $social['name'] }}"
+                                title="{{ $social['name'] }}"
+                                class="inline-flex size-9 items-center justify-center rounded-full border border-border-hairline bg-white text-slate-dark transition-colors hover:border-blue-electric hover:text-blue-electric"
+                            >
+                                @if (str_contains($socialName, 'instagram'))
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                                    </svg>
+                                @elseif (str_contains($socialName, 'facebook'))
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                                    </svg>
+                                @elseif (str_contains($socialName, 'tiktok'))
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                                    </svg>
+                                @else
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                                        <path d="M2 12h20" />
+                                    </svg>
+                                @endif
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            {{-- Right Column: Single Sleek Rounded Ceramic Form Card --}}
+            <div class="lg:col-span-7">
+                <div class="gunova-contact-card rounded-2xl p-6 sm:p-8 lg:p-9">
                     @if (session('contact_success'))
-                        <div role="alert" class="mb-6 p-5 border border-blue-electric bg-blue-electric/5 rounded-xs space-y-1.5">
-                            <h2 class="font-display text-base font-bold text-navy">Pesan Berhasil Dikirim</h2>
-                            <p class="text-sm text-slate-dark">{{ session('contact_success') }}</p>
+                        <div role="alert" class="mb-6 rounded-xl border border-blue-electric/40 bg-blue-electric/5 p-4 text-sm">
+                            <p class="font-display font-bold text-navy">Permintaan Konsultasi Diterima</p>
+                            <p class="mt-1 text-xs leading-relaxed text-slate-dark">{{ session('contact_success') }}</p>
                         </div>
                     @endif
 
                     @if ($errors->any())
-                        <div role="alert" class="mb-6 p-4 border border-red-300 bg-red-50 text-red-900 rounded-xs text-sm">
+                        <div role="alert" class="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-xs text-red-950">
                             <p class="font-semibold">Mohon periksa kembali isian formulir:</p>
-                            <ul class="mt-1.5 list-disc list-inside space-y-0.5 text-xs">
+                            <ul class="mt-1.5 list-inside list-disc space-y-0.5">
                                 @foreach ($errors->all() as $error)
                                     <li>{{ $error }}</li>
                                 @endforeach
@@ -45,223 +152,160 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('contact.store') }}" method="POST" class="border border-border-hairline p-6 sm:p-8 rounded-xs space-y-5 bg-white" data-loading-form>
+                    <form
+                        action="{{ route('contact.store') }}"
+                        method="POST"
+                        data-contact-form
+                        class="space-y-5"
+                    >
                         @csrf
+                        <input type="hidden" name="topic" value="{{ $currentTopic }}">
+                        <input type="hidden" name="source_context" value="{{ old('source_context', $sourceContext ?? '') }}">
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        {{-- Honeypot --}}
+                        <div class="hidden" aria-hidden="true">
+                            <label for="website-confirm">Biarkan kosong</label>
+                            <input id="website-confirm" type="text" name="website_confirm" tabindex="-1" autocomplete="off" value="">
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                             <div>
-                                <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">
+                                <label for="contact-name" class="mb-1.5 block text-xs font-semibold text-navy">
                                     Nama Lengkap <span class="text-blue-electric">*</span>
                                 </label>
                                 <input
                                     id="contact-name"
                                     type="text"
                                     name="name"
-                                    value="{{ old('name') }}"
                                     required
-                                    placeholder="Nama lengkap Anda"
-                                    class="w-full px-3.5 py-2.5 text-sm border {{ $errors->has('name') ? 'border-red-500' : 'border-border-strong' }} focus:border-blue-electric focus:outline-none rounded-xs text-navy"
+                                    minlength="2"
+                                    maxlength="120"
+                                    autocomplete="name"
+                                    value="{{ old('name') }}"
+                                    aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
+                                    placeholder="Nama Anda"
+                                    class="gunova-field-input"
                                 >
-                                @error('name')
-                                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                                @enderror
                             </div>
 
                             <div>
-                                <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">
-                                    Alamat Email <span class="text-blue-electric">*</span>
+                                <label for="contact-email" class="mb-1.5 block text-xs font-semibold text-navy">
+                                    Email <span class="text-blue-electric">*</span>
                                 </label>
                                 <input
                                     id="contact-email"
                                     type="email"
                                     name="email"
-                                    value="{{ old('email') }}"
                                     required
-                                    placeholder="nama@perusahaan.com"
-                                    class="w-full px-3.5 py-2.5 text-sm border {{ $errors->has('email') ? 'border-red-500' : 'border-border-strong' }} focus:border-blue-electric focus:outline-none rounded-xs text-navy"
+                                    maxlength="160"
+                                    autocomplete="email"
+                                    value="{{ old('email') }}"
+                                    aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
+                                    placeholder="nama@email.com"
+                                    class="gunova-field-input"
                                 >
-                                @error('email')
-                                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                                @enderror
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                             <div>
-                                <label for="contact-whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">
+                                <label for="contact-whatsapp" class="mb-1.5 block text-xs font-semibold text-navy">
                                     Nomor WhatsApp
                                 </label>
                                 <input
                                     id="contact-whatsapp"
-                                    type="text"
+                                    type="tel"
                                     name="whatsapp"
+                                    maxlength="40"
+                                    autocomplete="tel"
                                     value="{{ old('whatsapp') }}"
-                                    placeholder="0812xxxxxxxx"
-                                    class="w-full px-3.5 py-2.5 text-sm border {{ $errors->has('whatsapp') ? 'border-red-500' : 'border-border-strong' }} focus:border-blue-electric focus:outline-none rounded-xs text-navy"
+                                    aria-invalid="{{ $errors->has('whatsapp') ? 'true' : 'false' }}"
+                                    placeholder="08xxxxxxxxxx"
+                                    class="gunova-field-input"
                                 >
-                                @error('whatsapp')
-                                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                                @enderror
                             </div>
 
                             <div>
-                                <label for="contact-company" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">
-                                    Nama Usaha / Instansi
+                                <label for="contact-service" class="mb-1.5 block text-xs font-semibold text-navy">
+                                    Pendekatan Layanan
                                 </label>
-                                <input
-                                    id="contact-company"
-                                    type="text"
-                                    name="company"
-                                    value="{{ old('company') }}"
-                                    placeholder="Opsional"
-                                    class="w-full px-3.5 py-2.5 text-sm border border-border-strong focus:border-blue-electric focus:outline-none rounded-xs text-navy"
-                                >
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="contact-topic" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">
-                                    Topik Keperluan <span class="text-blue-electric">*</span>
-                                </label>
-                                @php
-                                    $currentTopic = old('topic', $selectedTopic);
-                                @endphp
-                                <select
-                                    id="contact-topic"
-                                    name="topic"
-                                    required
-                                    class="w-full px-3.5 py-2.5 text-sm border border-border-strong focus:border-blue-electric focus:outline-none rounded-xs text-navy bg-white"
-                                >
-                                    <option value="pertanyaan-produk" @selected($currentTopic === 'pertanyaan-produk')>Pertanyaan Spesifikasi Produk</option>
-                                    <option value="konsultasi-bisnis" @selected($currentTopic === 'konsultasi-bisnis')>Konsultasi Kebutuhan Bisnis</option>
-                                    <option value="lisensi-agensi" @selected($currentTopic === 'lisensi-agensi')>Lisensi Multi-Cabang / Agensi</option>
-                                    <option value="dukungan-teknis" @selected($currentTopic === 'dukungan-teknis')>Dukungan Teknis &amp; Instalasi</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label for="contact-product" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">
-                                    Kategori / Solusi Terkait
-                                </label>
-                                @php
-                                    $currentProduct = old('product_interest', $selectedProduct);
-                                @endphp
-                                <select
-                                    id="contact-product"
-                                    name="product_interest"
-                                    class="w-full px-3.5 py-2.5 text-sm border border-border-strong focus:border-blue-electric focus:outline-none rounded-xs text-navy bg-white"
-                                >
-                                    <option value="">-- Pilih kategori / solusi (opsional) --</option>
-                                    @foreach ($categories as $cat)
-                                        <option value="{{ $cat['name'] }}" @selected($currentProduct === $cat['name'])>
-                                            {{ $cat['name'] }}
-                                        </option>
-                                    @endforeach
-                                    <option value="Pengembangan Sistem Kustom" @selected($currentProduct === 'Pengembangan Sistem Kustom')>
-                                        Kebutuhan Sistem Kustom
-                                    </option>
+                                <select id="contact-service" name="service_type" class="gunova-field-input">
+                                    <option value="belum-menentukan" @selected($currentService === '' || $currentService === 'belum-menentukan')>Belum Menentukan</option>
+                                    <option value="ready-to-use" @selected($currentService === 'ready-to-use')>Ready-to-Use Solution</option>
+                                    <option value="custom-development" @selected($currentService === 'custom-development')>Custom Development</option>
                                 </select>
                             </div>
                         </div>
 
                         <div>
-                            <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-1.5">
-                                Rincian Kebutuhan / Pertanyaan <span class="text-blue-electric">*</span>
+                            <label for="contact-product" class="mb-1.5 block text-xs font-semibold text-navy">
+                                Kategori Solusi
+                            </label>
+                            <select id="contact-product" name="product_interest" class="gunova-field-input">
+                                <option value="">Lainnya / Konsultasikan terlebih dahulu</option>
+                                @foreach ($categories as $cat)
+                                    <option value="{{ $cat['name'] }}" @selected($currentProduct === $cat['name'])>
+                                        {{ $cat['name'] }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        @if ($currentProjectTitle !== '')
+                            <div>
+                                <label for="contact-project-title" class="mb-1.5 block text-xs font-semibold text-navy">
+                                    Referensi Proyek
+                                </label>
+                                <input
+                                    id="contact-project-title"
+                                    type="text"
+                                    name="project_title"
+                                    maxlength="160"
+                                    value="{{ $currentProjectTitle }}"
+                                    class="gunova-field-input"
+                                >
+                            </div>
+                        @endif
+
+                        <div>
+                            <label for="contact-message" class="mb-1.5 block text-xs font-semibold text-navy">
+                                Deskripsi Kebutuhan / Pesan <span class="text-blue-electric">*</span>
                             </label>
                             <textarea
                                 id="contact-message"
                                 name="message"
-                                rows="5"
+                                rows="4"
                                 required
-                                placeholder="Tuliskan pertanyaan Anda atau jelaskan alur bisnis, jumlah pengguna, dan target implementasi yang dibutuhkan..."
-                                class="w-full px-3.5 py-2.5 text-sm border {{ $errors->has('message') ? 'border-red-500' : 'border-border-strong' }} focus:border-blue-electric focus:outline-none rounded-xs text-navy"
+                                minlength="10"
+                                maxlength="2000"
+                                aria-invalid="{{ $errors->has('message') ? 'true' : 'false' }}"
+                                placeholder="Ceritakan singkat kebutuhan atau pertanyaan Anda..."
+                                class="gunova-field-input"
                             >{{ old('message') }}</textarea>
-                            @error('message')
-                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                            @enderror
                         </div>
 
-                        <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
-                            <span class="text-xs text-slate">{{ $brand['contact']['response_sla'] }}</span>
+                        <div class="flex flex-col justify-between gap-4 pt-1 sm:flex-row sm:items-center">
+                            <p class="text-[11px] leading-relaxed text-slate">
+                                Sesuai <a href="{{ route('legal.privacy') }}" class="font-semibold text-blue-deep hover:text-blue-electric">Kebijakan Privasi</a> kami.
+                            </p>
+
                             <button
                                 type="submit"
                                 data-submit-btn
-                                class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-blue-electric hover:bg-blue-electric-hover rounded-xs cursor-pointer"
+                                class="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-navy px-7 text-sm font-semibold text-white transition-colors hover:bg-blue-electric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-electric"
                             >
-                                Kirim Pesan
+                                <svg data-submit-spinner aria-hidden="true" viewBox="0 0 24 24" fill="none" class="hidden size-4 animate-spin">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity="0.25" stroke-width="3" />
+                                    <path d="M22 12a10 10 0 0 1-10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                                </svg>
+                                <span data-submit-label>Kirim Pesan</span>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-4">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                                </svg>
                             </button>
                         </div>
                     </form>
                 </div>
-
-                {{-- Right Column: Direct Channels & Consultation Guide --}}
-                <aside class="lg:col-span-5 space-y-6">
-                    <div class="bg-surface-soft border border-border-hairline p-6 rounded-xs space-y-5">
-                        <h2 class="font-display text-lg font-bold text-navy pb-3 border-b border-border-hairline">
-                            Saluran Komunikasi Resmi
-                        </h2>
-
-                        <div class="space-y-4 text-sm">
-                            <div>
-                                <span class="block text-xs uppercase tracking-wider text-slate">Email Umum &amp; Penawaran</span>
-                                <a href="mailto:{{ $brand['contact']['email'] }}" class="font-semibold text-navy hover:text-blue-electric">
-                                    {{ $brand['contact']['email'] }}
-                                </a>
-                            </div>
-
-                            <div>
-                                <span class="block text-xs uppercase tracking-wider text-slate">Email Dukungan Teknis</span>
-                                <a href="mailto:{{ $brand['contact']['support_email'] }}" class="font-semibold text-navy hover:text-blue-electric">
-                                    {{ $brand['contact']['support_email'] }}
-                                </a>
-                            </div>
-
-                            <div>
-                                <span class="block text-xs uppercase tracking-wider text-slate">WhatsApp Bisnis</span>
-                                <a
-                                    href="https://wa.me/{{ $brand['contact']['whatsapp_number'] }}?text={{ urlencode('Halo tim GUNOVA DIGITAL, saya ingin berkonsultasi mengenai produk digital.') }}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-2 mt-1 px-4 py-2 text-xs font-semibold text-white bg-navy hover:bg-blue-deep rounded-xs"
-                                >
-                                    Chat WhatsApp ({{ $brand['contact']['whatsapp_display'] }})
-                                </a>
-                            </div>
-
-                            <div class="pt-3 border-t border-border-hairline">
-                                <span class="block text-xs uppercase tracking-wider text-slate mb-2">Media Sosial</span>
-                                <div class="flex flex-wrap gap-2">
-                                    @foreach ($brand['social'] as $social)
-                                        <a
-                                            href="{{ $social['url'] }}"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="px-3 py-1.5 text-xs font-medium bg-white border border-border-hairline hover:border-navy text-navy rounded-xs"
-                                        >
-                                            {{ $social['name'] }} ({{ $social['handle'] }})
-                                        </a>
-                                    @endforeach
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="border border-border-hairline p-6 rounded-xs space-y-3">
-                        <h2 class="font-display text-base font-bold text-navy">Panduan Konsultasi Produk</h2>
-                        <p class="text-xs sm:text-sm text-slate-dark leading-relaxed">
-                            Agar konsultasi berjalan efektif, Anda dapat mencantumkan informasi berikut pada pesan:
-                        </p>
-                        <ul class="space-y-2 text-xs sm:text-sm text-slate-dark">
-                            <li>• Jenis usaha atau alur operasional yang ingin didigitalkan.</li>
-                            <li>• Produk katalog yang paling mendekati kebutuhan Anda.</li>
-                            <li>• Rencana lokasi hosting (VPS, shared hosting, atau server lokal).</li>
-                        </ul>
-                        <p class="text-xs text-slate pt-2 border-t border-border-hairline">
-                            Jam Operasional: {{ $brand['contact']['hours'] }}
-                        </p>
-                    </div>
-                </aside>
             </div>
         </div>
     </section>

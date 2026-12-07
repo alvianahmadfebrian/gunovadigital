@@ -70,28 +70,100 @@ class GunovaStorefrontTest extends TestCase
             'name' => 'A',
             'email' => 'bukan-email',
             'topic' => 'tidak-valid',
+            'service_type' => 'paket-ilegal',
+            'reference_url' => 'javascript:alert(1)',
             'message' => 'pendek',
         ]);
-        $invalid->assertSessionHasErrors(['name', 'email', 'topic', 'message']);
+        $invalid->assertRedirect(route('contact.index').'#konsultasi');
+        $invalid->assertSessionHasErrors([
+            'name',
+            'email',
+            'topic',
+            'service_type',
+            'reference_url',
+            'message',
+        ]);
 
-        $valid = $this->post(route('contact.store'), [
+        $honeypot = $this->post(route('contact.store'), [
+            'website_confirm' => 'https://spam-bot.invalid',
+            'name' => 'Bot Spam',
+            'email' => 'bot@spam.invalid',
+            'topic' => 'konsultasi-bisnis',
+            'message' => 'Pesan otomatis yang harus ditolak honeypot.',
+        ]);
+        $honeypot->assertSessionHasErrors(['website_confirm']);
+
+        $payload = [
             'name' => 'Budi Santoso',
             'email' => 'budi@contohbisnis.id',
             'whatsapp' => '081234567890',
             'company' => 'CV Sinar Maju',
             'topic' => 'konsultasi-bisnis',
+            'service_type' => 'custom-development',
             'product_interest' => 'Bisnis & Perusahaan',
+            'project_title' => 'Sistem Manajemen Gudang Terpadu',
+            'reference_url' => 'https://contoh-referensi.id',
+            'timeline' => '1-3-bulan',
+            'preferred_contact_time' => 'pagi',
+            'source_context' => 'service:custom-development|category:bisnis-perusahaan',
             'message' => 'Kami membutuhkan sistem informasi operasional untuk perusahaan kami.',
-        ]);
+        ];
 
-        $valid->assertRedirect(route('contact.index'));
+        $valid = $this->post(route('contact.store'), $payload);
+
+        $valid->assertRedirect(route('contact.index').'#konsultasi');
         $valid->assertSessionHas('contact_success');
 
         $this->assertDatabaseHas(ContactInquiry::class, [
             'email' => 'budi@contohbisnis.id',
             'topic' => 'konsultasi-bisnis',
+            'service_type' => 'custom-development',
             'product_interest' => 'Bisnis & Perusahaan',
+            'project_title' => 'Sistem Manajemen Gudang Terpadu',
+            'timeline' => '1-3-bulan',
+            'preferred_contact_time' => 'pagi',
         ]);
+
+        // Duplicate submission within short window should not insert a duplicate row
+        $duplicate = $this->post(route('contact.store'), $payload);
+        $duplicate->assertRedirect(route('contact.index').'#konsultasi');
+        $this->assertSame(1, ContactInquiry::where('email', 'budi@contohbisnis.id')->count());
+    }
+
+    public function test_contact_page_prefills_service_category_and_project_from_url_parameters(): void
+    {
+        $response = $this->get(route('contact.index', [
+            'service' => 'ready-to-use',
+            'category' => 'website-web-development',
+            'proyek' => 'E-Voters.id',
+        ]));
+
+        $response->assertOk();
+        $response->assertSee('<option value="ready-to-use" selected', false);
+        $response->assertSee('Website &amp; Web Development', false);
+        $response->assertSee('value="E-Voters.id"', false);
+    }
+
+    public function test_contact_form_enforces_rate_limiting(): void
+    {
+        for ($i = 0; $i < 8; $i++) {
+            $this->post(route('contact.store'), [
+                'name' => 'Penguji Rate Limit',
+                'email' => "uji{$i}@contohbisnis.id",
+                'topic' => 'pertanyaan-produk',
+                'message' => "Pesan konsultasi percobaan nomor {$i} untuk validasi batas laju.",
+            ])->assertRedirect(route('contact.index').'#konsultasi');
+        }
+
+        $throttled = $this->post(route('contact.store'), [
+            'name' => 'Penguji Rate Limit',
+            'email' => 'uji9@contohbisnis.id',
+            'topic' => 'pertanyaan-produk',
+            'message' => 'Permintaan kesembilan harus dibatasi oleh rate limiter.',
+        ]);
+
+        $throttled->assertRedirect(route('contact.index').'#konsultasi');
+        $throttled->assertSessionHasErrors(['rate_limit']);
     }
 
     public function test_navbar_tracks_active_route_and_links_to_home_sections(): void
@@ -104,7 +176,14 @@ class GunovaStorefrontTest extends TestCase
         $contact->assertSee('href="'.route('home').'#kategori-produk"', false);
         $contact->assertSee('href="'.route('home').'#portofolio-proyek"', false);
         $contact->assertSee('href="'.route('home').'#tentang-kami"', false);
-        $contact->assertSee('href="'.route('home').'#kontak"', false);
+        $contact->assertSee('href="'.route('contact.index').'"', false);
+        $contact->assertSee('href="'.route('contact.index', ['topik' => 'konsultasi-bisnis']).'#konsultasi"', false);
+        $contact->assertSee('gunovadigital@gmail.com', false);
+        $contact->assertSee('+62 889-0712-8113', false);
+        $contact->assertSee('https://www.instagram.com/gunovadigital?bqrl=aXphZ2hwaDdyZTUw', false);
+        $contact->assertSee('https://www.facebook.com/share/1bGCotmzDe/', false);
+        $contact->assertSee('https://www.tiktok.com/@gunovadigital', false);
+        $contact->assertDontSee('Media Sosial');
         $contact->assertSee('data-nav-active="true"', false);
         $contact->assertDontSee('Keranjang pemesanan');
         $contact->assertDontSee('/produk"');

@@ -47,7 +47,7 @@ export const CtaSection = ({ brand, contactUrl }: CtaSectionProps) => {
     const finePointerRef = useRef(false);
     const frameRef = useRef<number>(0);
 
-    const consultationHref = `${contactUrl}?topik=konsultasi-bisnis`;
+    const consultationHref = `${contactUrl}?topik=konsultasi-bisnis#konsultasi`;
     const cleanWhatsapp = brand.contact.whatsapp_number.replace(/\D/g, '');
     const whatsappHref = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
         CTA_COPY.whatsappPrefill
